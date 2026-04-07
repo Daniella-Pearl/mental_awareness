@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindBridge Uganda</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+[data-theme="light"]{
+  --green-50:#EAF3DE;--green-100:#C0DD97;--green-200:#97C459;
+  --green-600:#3B6D11;--green-800:#27500A;--green-900:#173404;
+  --teal-50:#E1F5EE;--teal-100:#9FE1CB;--teal-200:#5DCAA5;
+  --teal-600:#0F6E56;--teal-800:#085041;
+  --amber-50:#FAEEDA;--amber-600:#854F0B;--amber-800:#633806;
+  --coral-50:#FAECE7;--coral-600:#993C1D;--coral-800:#712B13;
+  --bg:#ffffff;--bg2:#f7f8f5;--bg3:#eef0ea;
+  --text:#1a1a1a;--text2:#4a5543;--text3:#7a8a70;
+  --border:rgba(0,0,0,0.10);--border2:rgba(0,0,0,0.18);
+  --card-bg:#ffffff;--modal-bg:rgba(0,0,0,0.5);
+}
+[data-theme="dark"]{
+  --green-50:#1a2a10;--green-100:#243d15;--green-200:#3a6020;
+  --green-600:#7ec449;--green-800:#b5d98a;--green-900:#d4edba;
+  --teal-50:#0d2420;--teal-100:#174f45;--teal-200:#1f6b5e;
+  --teal-600:#3db899;--teal-800:#7fdec9;
+  --amber-50:#2a1e08;--amber-600:#d4893a;--amber-800:#f0c07a;
+  --coral-50:#2a1208;--coral-600:#e07050;--coral-800:#f5a080;
+  --bg:#131510;--bg2:#1c1f19;--bg3:#242721;
+  --text:#e8ede4;--text2:#9aad8a;--text3:#667a56;
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.16);
+  --card-bg:#1c1f19;--modal-bg:rgba(0,0,0,0.75);
+}
+
+:root{
+  --radius-md:8px;--radius-lg:14px;--radius-xl:20px;
+  --font-display:'DM Serif Display',Georgia,serif;
+  --font-body:'DM Sans',system-ui,sans-serif;
+}
+
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);font-size:16px;line-height:1.7;transition:background 0.3s,color 0.3s;min-height:100vh}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:300;background:var(--bg);border-bottom:0.5px solid var(--border);padding:0 1.5rem;height:62px;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;transition:background 0.3s}
+.nav-logo{font-family:var(--font-display);font-size:22px;color:var(--green-600);cursor:pointer;flex-shrink:0;user-select:none}
+.nav-links{display:flex;gap:1rem;align-items:center}
+.nav-links a{font-size:13.5px;color:var(--text2);text-decoration:none;cursor:pointer;transition:color 0.2s;white-space:nowrap;padding:4px 0;border-bottom:2px solid transparent}
+.nav-links a:hover{color:var(--green-600)}
+.nav-links a.active{color:var(--green-600);border-bottom-color:var(--green-600)}
+.nav-right{display:flex;align-items:center;gap:0.6rem;flex-shrink:0}
+
+/* Theme toggle */
+.theme-btn{width:38px;height:38px;border-radius:50%;border:0.5px solid var(--border2);background:var(--bg2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:17px;transition:all 0.2s;flex-shrink:0}
+.theme-btn:hover{background:var(--bg3);border-color:var(--green-600)}
+
+/* Language selector */
+.lang-selector{position:relative}
+.lang-btn{display:flex;align-items:center;gap:5px;border:0.5px solid var(--border2);border-radius:99px;padding:6px 13px;font-size:13px;cursor:pointer;background:var(--bg2);color:var(--text);font-family:var(--font-body);transition:border-color 0.2s;white-space:nowrap}
+.lang-btn:hover{border-color:var(--green-600)}
+.lang-dropdown{display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--card-bg);border:0.5px solid var(--border2);border-radius:var(--radius-lg);padding:5px;min-width:190px;box-shadow:0 8px 24px rgba(0,0,0,0.15);z-index:400;max-height:360px;overflow-y:auto}
+.lang-dropdown.open{display:block}
+.lang-group-label{font-size:10px;font-weight:500;color:var(--text3);padding:6px 10px 3px;text-transform:uppercase;letter-spacing:0.07em}
+.lang-option{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--radius-md);cursor:pointer;font-size:13.5px;color:var(--text);transition:background 0.15s}
+.lang-option:hover{background:var(--bg2)}
+.lang-option.selected{background:var(--green-50);color:var(--green-800);font-weight:500}
+.lang-check{margin-left:auto;color:var(--green-600);font-size:11px;display:none}
+.lang-option.selected .lang-check{display:block}
+
+.nav-cta{background:var(--green-600);color:#fff;border:none;border-radius:99px;padding:8px 18px;font-size:13.5px;cursor:pointer;font-family:var(--font-body);white-space:nowrap;transition:background 0.2s}
+.nav-cta:hover{background:var(--green-800)}
+
+/* PAGES */
+.page{display:none;animation:fadeIn 0.25s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+.container{max-width:1100px;margin:0 auto;padding:0 1.5rem}
+.section{padding:2.5rem 1.5rem;max-width:1100px;margin:0 auto}
+.divider{border:none;border-top:0.5px solid var(--border);margin:0 1.5rem}
+.section-label{font-size:11px;color:var(--green-600);font-weight:500;letter-spacing:0.09em;text-transform:uppercase;margin-bottom:0.35rem}
+.section-title{font-family:var(--font-display);font-size:32px;margin-bottom:0.5rem;line-height:1.2}
+.section-sub{font-size:15px;color:var(--text2);max-width:540px;line-height:1.7;margin-bottom:1.75rem}
+
+/* HERO */
+.hero{padding:3.5rem 1.5rem 2.5rem;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--green-50);color:var(--green-800);font-size:12px;padding:4px 12px;border-radius:99px;margin-bottom:0.9rem;font-weight:500}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--green-600);display:inline-block;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.35}}
+.hero h1{font-family:var(--font-display);font-size:44px;line-height:1.13;margin-bottom:0.9rem}
+.hero h1 em{font-style:italic;color:var(--green-600)}
+.hero>div>p{font-size:15.5px;color:var(--text2);line-height:1.7;margin-bottom:1.4rem}
+.hero-btns{display:flex;gap:0.75rem;flex-wrap:wrap}
+.btn-primary{background:var(--green-600);color:#fff;border:none;border-radius:99px;padding:11px 22px;font-size:14px;cursor:pointer;font-family:var(--font-body);transition:background 0.2s}
+.btn-primary:hover{background:var(--green-800)}
+.btn-outline{background:transparent;color:var(--green-600);border:1.5px solid var(--green-600);border-radius:99px;padding:11px 22px;font-size:14px;cursor:pointer;font-family:var(--font-body);transition:all 0.2s}
+.btn-outline:hover{background:var(--green-50)}
+
+.hero-visual{background:var(--green-50);border-radius:22px;padding:1.5rem;display:flex;flex-direction:column;gap:0.9rem}
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:0.9rem}
+.stat-card{background:var(--bg);border-radius:15px;padding:0.9rem 1.1rem;border:0.5px solid var(--border)}
+.stat-card .num{font-size:26px;font-weight:500;color:var(--green-600)}
+.stat-card .lbl{font-size:12px;color:var(--text2);margin-top:2px;line-height:1.4}
+.crisis-strip{background:var(--teal-800);border-radius:15px;padding:0.9rem 1.1rem;display:flex;align-items:center;gap:0.9rem;cursor:pointer}
+.crisis-strip:hover{opacity:0.93}
+.cs-icon{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cs-label{font-size:11.5px;color:var(--teal-100)}
+.cs-num{font-size:19px;font-weight:500;color:#fff}
+
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.feature-card{background:var(--bg2);border-radius:var(--radius-xl);padding:1.4rem;border:0.5px solid var(--border);cursor:pointer;transition:border-color 0.2s,transform 0.2s}
+.feature-card:hover{border-color:var(--green-200);transform:translateY(-2px)}
+.feature-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:0.9rem;font-size:20px}
+.feature-card h3{font-size:14.5px;font-weight:500;margin-bottom:0.35rem}
+.feature-card p{font-size:13px;color:var(--text2);line-height:1.6}
+
+/* RESOURCES */
+.resources-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+.resource-card{border-radius:var(--radius-xl);padding:1.4rem;border:0.5px solid var(--border);background:var(--card-bg);cursor:pointer;transition:border-color 0.2s,transform 0.2s}
+.resource-card:hover{border-color:var(--green-200);transform:translateY(-2px)}
+.resource-tag{display:inline-block;font-size:11px;padding:3px 10px;border-radius:99px;margin-bottom:0.7rem;font-weight:500}
+.resource-card h3{font-size:15px;font-weight:500;margin-bottom:0.35rem}
+.resource-card p{font-size:13px;color:var(--text2);line-height:1.6}
+.assess-box{padding:1.4rem;background:var(--green-50);border-radius:var(--radius-xl);margin-top:1.4rem}
+.assess-box h3{font-size:14.5px;font-weight:500;color:var(--green-800);margin-bottom:0.35rem}
+.assess-box p{font-size:13px;color:var(--green-600);line-height:1.6;margin-bottom:0.9rem}
+
+/* PROVIDERS */
+.filters{display:flex;gap:0.65rem;margin-bottom:1.75rem;flex-wrap:wrap}
+.filters select,.filters input{padding:8px 14px;border-radius:99px;border:0.5px solid var(--border2);background:var(--bg);color:var(--text);font-size:13px;font-family:var(--font-body);cursor:pointer;outline:none}
+.filters select:focus,.filters input:focus{border-color:var(--green-600)}
+.providers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.provider-card{background:var(--card-bg);border-radius:var(--radius-xl);padding:1.2rem;border:0.5px solid var(--border);transition:border-color 0.2s,transform 0.2s}
+.provider-card:hover{border-color:var(--green-200);transform:translateY(-1px)}
+.provider-avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;margin-bottom:0.7rem}
+.provider-card h3{font-size:14px;font-weight:500}
+.provider-card .role{font-size:12px;color:var(--text2);margin:2px 0 6px}
+.provider-card .location{font-size:12px;color:var(--text3)}
+.langs{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.lang-badge{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--green-50);color:var(--green-800)}
+.fee{font-size:12px;color:var(--text2);margin-top:8px}
+.consult-btn{width:100%;margin-top:10px;background:transparent;border:1px solid var(--green-600);color:var(--green-600);border-radius:99px;padding:7px;font-size:12.5px;cursor:pointer;font-family:var(--font-body);transition:all 0.2s}
+.consult-btn:hover{background:var(--green-50)}
+.provider-card.hidden{display:none}
+
+/* TOOLS */
+.tools-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+.tool-card{border-radius:var(--radius-xl);padding:1.4rem;border:0.5px solid var(--border);background:var(--card-bg)}
+.tool-card h3{font-size:15px;font-weight:500;margin-bottom:0.35rem}
+.tool-card p{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:0.9rem}
+.tool-btn{background:var(--green-50);color:var(--green-800);border:none;border-radius:99px;padding:8px 18px;font-size:13px;cursor:pointer;font-family:var(--font-body);transition:background 0.2s}
+.tool-btn:hover{background:var(--green-100)}
+.mood-row{display:flex;gap:0.45rem;margin-bottom:0.7rem}
+.mood-btn{flex:1;border:1.5px solid var(--border);background:transparent;border-radius:12px;padding:7px 4px;font-size:20px;cursor:pointer;transition:all 0.2s}
+.mood-btn:hover{border-color:var(--green-200);background:var(--green-50)}
+.mood-btn.selected{border-color:var(--green-600);background:var(--green-50)}
+.mood-msg{font-size:12.5px;color:var(--text2);min-height:18px;line-height:1.5}
+.mood-history{margin-top:1rem;font-size:12px;color:var(--text3)}
+.mood-dots{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+.mood-dot{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;border:0.5px solid var(--border)}
+#breathPhase{font-size:24px;font-weight:500;color:var(--green-600);text-align:center;margin-top:0.9rem;min-height:32px;transition:all 0.5s}
+#breathCount{font-size:13px;color:var(--text2);text-align:center;min-height:20px}
+#breathBar{height:6px;border-radius:99px;background:var(--border);margin-top:0.65rem;overflow:hidden;display:none}
+#breathFill{height:100%;width:0;background:var(--green-600);border-radius:99px;transition:width 1s linear}
+.journal-area{width:100%;border-radius:10px;border:0.5px solid var(--border2);padding:10px;font-size:13px;font-family:var(--font-body);color:var(--text);background:var(--bg2);resize:none;height:90px;line-height:1.6;transition:border-color 0.2s}
+.journal-area:focus{outline:none;border-color:var(--green-600)}
+.journal-entries{margin-top:0.9rem;max-height:200px;overflow-y:auto}
+.journal-entry{padding:0.6rem 0.8rem;background:var(--bg2);border-radius:10px;margin-bottom:0.5rem;font-size:12.5px;color:var(--text2);border-left:3px solid var(--green-600)}
+.journal-entry .je-date{font-size:11px;color:var(--text3);margin-bottom:3px}
+
+/* COMMUNITY */
+.topic-filters{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.topic-btn{background:var(--bg2);border:0.5px solid var(--border);color:var(--text2);border-radius:99px;padding:7px 16px;font-size:13px;cursor:pointer;font-family:var(--font-body);transition:all 0.2s}
+.topic-btn.active,.topic-btn:hover{background:var(--green-600);color:#fff;border-color:var(--green-600)}
+.forum-post{border-radius:var(--radius-lg);padding:1rem 1.2rem;border:0.5px solid var(--border);margin-bottom:0.9rem;background:var(--card-bg);transition:all 0.2s}
+.forum-post.hidden{display:none}
+.fp-head{display:flex;align-items:center;gap:10px;margin-bottom:0.5rem}
+.fp-avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0}
+.fp-name{font-size:13px;font-weight:500}
+.fp-time{font-size:11px;color:var(--text3);margin-left:auto}
+.fp-topic-tag{font-size:10px;padding:2px 8px;border-radius:99px;margin-left:6px;font-weight:500}
+.fp-text{font-size:13.5px;color:var(--text2);line-height:1.65}
+.fp-actions{display:flex;gap:1.1rem;margin-top:0.65rem;align-items:center}
+.fp-action{font-size:12px;color:var(--text3);cursor:pointer;transition:color 0.2s;display:flex;align-items:center;gap:3px;user-select:none}
+.fp-action:hover{color:var(--green-600)}
+.fp-action.liked{color:var(--coral-600)}
+.replies-section{margin-top:0.65rem;padding-left:1rem;border-left:2px solid var(--border);display:none}
+.replies-section.open{display:block}
+.reply-post{font-size:12.5px;color:var(--text2);padding:0.5rem 0;border-bottom:0.5px solid var(--border)}
+.reply-post:last-child{border-bottom:none}
+.reply-input-row{display:flex;gap:0.5rem;margin-top:0.5rem}
+.reply-input{flex:1;border:0.5px solid var(--border2);border-radius:99px;padding:7px 14px;font-size:13px;font-family:var(--font-body);color:var(--text);background:var(--bg2);outline:none}
+.reply-input:focus{border-color:var(--green-600)}
+.reply-send{background:var(--green-600);color:#fff;border:none;border-radius:99px;padding:7px 14px;font-size:12.5px;cursor:pointer;font-family:var(--font-body)}
+
+.post-box{padding:1.2rem;background:var(--bg2);border-radius:var(--radius-xl);border:0.5px solid var(--border);margin-top:1.4rem}
+.post-box h3{font-size:13.5px;font-weight:500;margin-bottom:0.65rem}
+.post-select{width:100%;padding:8px 12px;border-radius:10px;border:0.5px solid var(--border2);background:var(--bg);color:var(--text);font-size:13px;font-family:var(--font-body);margin-bottom:0.5rem;outline:none}
+.post-select:focus{border-color:var(--green-600)}
+
+/* CRISIS */
+.crisis-banner{background:var(--teal-800);border-radius:22px;padding:2.2rem;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:start;margin-bottom:1.75rem}
+.crisis-banner h2{font-family:var(--font-display);font-size:28px;color:#fff;margin-bottom:0.45rem;line-height:1.2}
+.crisis-banner>div>p{font-size:14px;color:var(--teal-100);line-height:1.7}
+.crisis-btns{display:flex;gap:0.65rem;margin-top:1.1rem;flex-wrap:wrap}
+.btn-white{background:#fff;color:var(--teal-800);border:none;border-radius:99px;padding:10px 22px;font-size:14px;cursor:pointer;font-family:var(--font-body);font-weight:500;transition:all 0.2s}
+.btn-white:hover{background:var(--teal-100)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.4);border-radius:99px;padding:10px 22px;font-size:14px;cursor:pointer;font-family:var(--font-body);transition:all 0.2s}
+.btn-ghost:hover{background:rgba(255,255,255,0.1)}
+.hotlines{display:flex;flex-direction:column;gap:0.65rem;flex-shrink:0}
+.hotline{background:rgba(255,255,255,0.12);border-radius:13px;padding:0.7rem 1.1rem;text-align:center;min-width:148px;cursor:pointer;transition:background 0.2s}
+.hotline:hover{background:rgba(255,255,255,0.2)}
+.hname{font-size:11px;color:var(--teal-100)}
+.hnum{font-size:19px;font-weight:500;color:#fff;letter-spacing:0.03em}
+.crisis-tools{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.crisis-tool{border-radius:var(--radius-xl);padding:1.4rem;border:0.5px solid var(--border);background:var(--card-bg)}
+.crisis-tool.left{border-left:3px solid var(--green-600);border-radius:0 var(--radius-xl) var(--radius-xl) 0}
+.crisis-tool.right{border-left:3px solid var(--teal-600);border-radius:0 var(--radius-xl) var(--radius-xl) 0}
+.crisis-tool h3{font-size:15px;font-weight:500;margin-bottom:0.35rem}
+.crisis-tool p{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:0.9rem}
+.crisis-note{margin-top:1.4rem;padding:1.1rem 1.3rem;background:var(--bg2);border-radius:var(--radius-lg);font-size:13px;color:var(--text2);line-height:1.7;border:0.5px solid var(--border)}
+
+/* MODALS */
+.modal-overlay{position:fixed;inset:0;background:var(--modal-bg);z-index:500;display:none;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(3px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--card-bg);border-radius:var(--radius-xl);padding:2rem;max-width:520px;width:100%;max-height:85vh;overflow-y:auto;position:relative;animation:modalIn 0.25s ease}
+.modal.modal-wide{max-width:680px}
+@keyframes modalIn{from{opacity:0;transform:scale(0.95)}to{opacity:1;transform:scale(1)}}
+.modal-close{position:absolute;top:1rem;right:1rem;width:32px;height:32px;border-radius:50%;border:0.5px solid var(--border2);background:var(--bg2);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;color:var(--text2);transition:all 0.2s}
+.modal-close:hover{background:var(--bg3);color:var(--text)}
+.modal h2{font-family:var(--font-display);font-size:24px;margin-bottom:0.35rem}
+.modal p{font-size:13.5px;color:var(--text2);margin-bottom:1rem;line-height:1.65}
+.modal-section{margin-bottom:1.2rem}
+.modal-label{font-size:12px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:0.4rem}
+.modal-input{width:100%;padding:10px 14px;border:0.5px solid var(--border2);border-radius:var(--radius-md);background:var(--bg2);color:var(--text);font-size:14px;font-family:var(--font-body);outline:none;transition:border-color 0.2s}
+.modal-input:focus{border-color:var(--green-600)}
+.modal-select{width:100%;padding:10px 14px;border:0.5px solid var(--border2);border-radius:var(--radius-md);background:var(--bg2);color:var(--text);font-size:14px;font-family:var(--font-body);outline:none}
+.modal-textarea{width:100%;padding:10px 14px;border:0.5px solid var(--border2);border-radius:var(--radius-md);background:var(--bg2);color:var(--text);font-size:13.5px;font-family:var(--font-body);outline:none;resize:none;height:90px;line-height:1.6}
+.modal-textarea:focus,.modal-select:focus{border-color:var(--green-600)}
+.radio-group{display:flex;flex-direction:column;gap:0.5rem}
+.radio-option{display:flex;align-items:center;gap:0.5rem;padding:8px 12px;border:0.5px solid var(--border);border-radius:var(--radius-md);cursor:pointer;transition:all 0.2s;font-size:13.5px}
+.radio-option:hover{background:var(--bg2)}
+.radio-option input{accent-color:var(--green-600)}
+.time-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;margin-top:0.5rem}
+.time-slot{padding:7px;border:0.5px solid var(--border2);border-radius:var(--radius-md);text-align:center;font-size:13px;cursor:pointer;transition:all 0.2s;color:var(--text2)}
+.time-slot:hover,.time-slot.selected{background:var(--green-50);border-color:var(--green-600);color:var(--green-800)}
+.success-msg{text-align:center;padding:1.5rem;display:none}
+.success-msg .check-circle{width:64px;height:64px;border-radius:50%;background:var(--green-50);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 1rem}
+.success-msg h3{font-family:var(--font-display);font-size:22px;margin-bottom:0.4rem}
+.success-msg p{font-size:13.5px;color:var(--text2)}
+
+/* Chat modal */
+.chat-window{display:flex;flex-direction:column;height:380px}
+.chat-messages{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:0.65rem;background:var(--bg2);border-radius:var(--radius-md) var(--radius-md) 0 0}
+.chat-bubble{max-width:80%;padding:8px 13px;border-radius:16px;font-size:13.5px;line-height:1.55}
+.chat-bubble.them{background:var(--green-50);color:var(--green-800);align-self:flex-start;border-bottom-left-radius:4px}
+.chat-bubble.me{background:var(--green-600);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chat-bubble.typing{background:var(--bg3);color:var(--text3);align-self:flex-start;font-style:italic;font-size:12px}
+.chat-input-row{display:flex;gap:0.5rem;padding:0.65rem;border:0.5px solid var(--border2);border-top:none;border-radius:0 0 var(--radius-md) var(--radius-md);background:var(--bg)}
+.chat-input{flex:1;border:0.5px solid var(--border2);border-radius:99px;padding:8px 14px;font-size:13.5px;font-family:var(--font-body);color:var(--text);background:var(--bg2);outline:none}
+.chat-input:focus{border-color:var(--green-600)}
+.chat-send{background:var(--green-600);color:#fff;border:none;border-radius:99px;padding:8px 16px;font-size:13px;cursor:pointer;font-family:var(--font-body)}
+
+/* Assessment */
+.quiz-progress{height:5px;background:var(--bg3);border-radius:99px;margin-bottom:1.5rem;overflow:hidden}
+.quiz-progress-fill{height:100%;background:var(--green-600);border-radius:99px;transition:width 0.35s ease}
+.quiz-q{font-size:16px;font-weight:500;margin-bottom:1.1rem;line-height:1.5}
+.quiz-options{display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1.4rem}
+.quiz-opt{padding:10px 16px;border:0.5px solid var(--border2);border-radius:var(--radius-md);cursor:pointer;font-size:14px;transition:all 0.2s;color:var(--text)}
+.quiz-opt:hover{background:var(--green-50);border-color:var(--green-600)}
+.quiz-opt.selected{background:var(--green-50);border-color:var(--green-600);color:var(--green-800);font-weight:500}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center}
+.quiz-result{text-align:center;padding:0.5rem 0}
+.quiz-result .score-ring{width:90px;height:90px;border-radius:50%;background:var(--green-50);border:3px solid var(--green-600);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 1.1rem}
+.quiz-result .score-num{font-size:28px;font-weight:500;color:var(--green-600)}
+.quiz-result .score-lbl{font-size:11px;color:var(--green-800)}
+.quiz-result h3{font-family:var(--font-display);font-size:22px;margin-bottom:0.4rem}
+.quiz-result p{font-size:13.5px;color:var(--text2);line-height:1.65;max-width:360px;margin:0 auto 1.1rem}
+.result-actions{display:flex;gap:0.65rem;justify-content:center;flex-wrap:wrap}
+
+/* Safety plan */
+.safety-step{border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1.1rem;margin-bottom:0.9rem}
+.safety-step h4{font-size:14px;font-weight:500;margin-bottom:0.5rem;display:flex;align-items:center;gap:0.5rem}
+.step-num{width:24px;height:24px;border-radius:50%;background:var(--green-600);color:#fff;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* Toast */
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);padding:10px 20px;border-radius:99px;font-size:13.5px;z-index:1000;opacity:0;transition:all 0.3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* FOOTER */
+footer{border-top:0.5px solid var(--border);padding:1.75rem 1.5rem;max-width:1100px;margin:0 auto}
+.footer-links{display:flex;justify-content:center;gap:1.5rem;margin-bottom:0.65rem;flex-wrap:wrap}
+.footer-links a{font-size:13px;color:var(--text2);text-decoration:none;cursor:pointer}
+.footer-links a:hover{color:var(--green-600)}
+.footer-copy{font-size:12px;color:var(--text3);text-align:center}
+
+/* Scroll to top */
+.scroll-top{position:fixed;bottom:1.5rem;right:1.5rem;width:40px;height:40px;border-radius:50%;background:var(--green-600);color:#fff;border:none;cursor:pointer;font-size:16px;display:none;align-items:center;justify-content:center;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,0.15);transition:all 0.2s}
+.scroll-top.visible{display:flex}
+.scroll-top:hover{background:var(--green-800)}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+  .hero{grid-template-columns:1fr;gap:2rem}
+  .features-grid,.providers-grid{grid-template-columns:1fr 1fr}
+  .resources-grid,.tools-grid,.crisis-tools{grid-template-columns:1fr}
+  .crisis-banner{grid-template-columns:1fr}
+  .hotlines{flex-direction:row;flex-wrap:wrap}
+  nav{padding:0 1rem}
+  .nav-links{display:none}
+}
+@media(max-width:540px){
+  .features-grid,.providers-grid,.stat-row{grid-template-columns:1fr}
+  .section-title{font-size:26px}
+  .hero h1{font-size:34px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">MindBridge</div>
+  <div class="nav-links">
+    <a onclick="showPage('home')" id="nav-home" class="active" data-key="nav_home">Home</a>
+    <a onclick="showPage('resources')" id="nav-resources" data-key="nav_resources">Resources</a>
+    <a onclick="showPage('providers')" id="nav-providers" data-key="nav_providers">Find Help</a>
+    <a onclick="showPage('tools')" id="nav-tools" data-key="nav_tools">Wellness</a>
+    <a onclick="showPage('community')" id="nav-community" data-key="nav_community">Community</a>
+    <a onclick="showPage('crisis')" id="nav-crisis" data-key="nav_crisis">Crisis Support</a>
+  </div>
+  <div class="nav-right">
+    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle theme">🌙</button>
+    <div class="lang-selector">
+      <button class="lang-btn" onclick="toggleLangMenu()" id="langBtn">
+        🇺🇬 <span id="langLabel">English</span>
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <div class="lang-dropdown" id="langMenu">
+        <div class="lang-group-label">Widely spoken</div>
+        <div class="lang-option selected" onclick="setLang('en')">🇬🇧 English <span class="lang-check">✓</span></div>
+        <div class="lang-option" onclick="setLang('lg')">🇺🇬 Luganda <span class="lang-check">✓</span></div>
+        <div class="lang-option" onclick="setLang('sw')">🇰🇪 Kiswahili <span class="lang-check">✓</span></div>
+        <div class="lang-option" onclick="setLang('rn')">🇺🇬 Runyankole <span class="lang-check">✓</span></div>
+        <div class="lang-group-label">Northern Uganda</div>
+        <div class="lang-option" onclick="setLang('ac')">🇺🇬 Acholi <span class="lang-check">✓</span></div>
+        <div class="lang-option" onclick="setLang('la')">🇺🇬 Langi <span class="lang-check">✓</span></div>
+        <div class="lang-option" onclick="setLang('al')">🇺🇬 Alur <span class="lang-check">✓</span></div>
+        <div class="lang-option" onclick="setLang('ma')">🇺🇬 Madi <span class="lang-check">✓</span></div>
+        <div class="lang-option" onclick="setLang('lu')">🇺🇬 Lugbara <span class="lang-check">✓</span></div>
+        <div class="lang-option" onclick="setLang('kak')">🇺🇬 Kakwa <span class="lang-check">✓</span></div>
+        <div class="lang-group-label">Eastern Uganda</div>
+        <div class="lang-option" onclick="setLang('te')">🇺🇬 Ateso <span class="lang-check">✓</span></div>
+        <div class="lang-option" onclick="setLang('ku')">🇺🇬 Kupsabiny <span class="lang-check">✓</span></div>
+        <div class="lang-option" onclick="setLang('gisu')">🇺🇬 Lugisu <span class="lang-check">✓</span></div>
+        <div class="lang-option" onclick="setLang('sa')">🇺🇬 Samia <span class="lang-check">✓</span></div>
+        <div class="lang-option" onclick="setLang('ny')">🇺🇬 Nyole <span class="lang-check">✓</span></div>
+        <div class="lang-group-label">Western Uganda</div>
+        <div class="lang-option" onclick="setLang('rk')">🇺🇬 Rukiga <span class="lang-check">✓</span></div>
+        <div class="lang-option" onclick="setLang('rt')">🇺🇬 Rutooro <span class="lang-check">✓</span></div>
+        <div class="lang-option" onclick="setLang('rny')">🇺🇬 Runyoro <span class="lang-check">✓</span></div>
+        <div class="lang-option" onclick="setLang('rk2')">🇺🇬 Rukungú <span class="lang-check">✓</span></div>
+        <div class="lang-group-label">Central Uganda</div>
+        <div class="lang-option" onclick="setLang('lsog')">🇺🇬 Lusoga <span class="lang-check">✓</span></div>
+        <div class="lang-option" onclick="setLang('lken')">🇺🇬 Lukenyi <span class="lang-check">✓</span></div>
+        <div class="lang-option" onclick="setLang('lgy')">🇺🇬 Lugwere <span class="lang-check">✓</span></div>
+      </div>
+    </div>
+    <button class="nav-cta" onclick="openModal('crisisModal')" data-key="nav_cta">Get help now</button>
+  </div>
+</nav>
+
+<!-- ===== HOME ===== -->
+<div id="home" class="page active">
+  <div class="hero">
+    <div>
+      <div class="hero-badge"><span class="pulse"></span><span data-key="badge_home">Uganda's mental health platform</span></div>
+      <h1 data-key="hero_h1">You don't have to carry this <em>alone</em></h1>
+      <p data-key="hero_p">MindBridge connects Ugandans with mental health resources, qualified professionals, and a community that understands — in the languages you speak.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('resources')" data-key="hero_btn1">Explore resources</button>
+        <button class="btn-outline" onclick="showPage('providers')" data-key="hero_btn2">Find a counsellor</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="stat-row">
+        <div class="stat-card"><div class="num">1 in 4</div><div class="lbl" data-key="stat1">Ugandans affected by mental health conditions</div></div>
+        <div class="stat-card"><div class="num">14%</div><div class="lbl" data-key="stat2">Of disease burden in Uganda is mental health</div></div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-card"><div class="num" id="supportCount">2,400+</div><div class="lbl" data-key="stat3">People supported this month</div></div>
+        <div class="stat-card"><div class="num">80+</div><div class="lbl" data-key="stat4">Verified mental health professionals</div></div>
+      </div>
+      <div class="crisis-strip" onclick="openModal('crisisModal')">
+        <div class="cs-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9FE1CB" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.1 1.18 2 2 0 012.08 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.28-1.28a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg></div>
+        <div><div class="cs-label" data-key="crisis_label">Crisis helpline — available 24/7</div><div class="cs-num">0800 111 000</div></div>
+      </div>
+    </div>
+  </div>
+  <hr class="divider">
+  <div class="section">
+    <div class="section-label" data-key="feat_label">What we offer</div>
+    <div class="section-title" data-key="feat_title">Everything you need, in one place</div>
+    <div class="section-sub" data-key="feat_sub">From self-help articles to professional therapy — in your local language.</div>
+    <div class="features-grid">
+      <div class="feature-card" onclick="showPage('resources')"><div class="feature-icon" style="background:var(--green-50)">📚</div><h3 data-key="f1_h">Resource hub</h3><p data-key="f1_p">Educational articles, self-assessments, and guides on depression, anxiety, trauma — in local languages.</p></div>
+      <div class="feature-card" onclick="showPage('providers')"><div class="feature-icon" style="background:var(--teal-50)">🔍</div><h3 data-key="f2_h">Provider directory</h3><p data-key="f2_p">Find verified psychiatrists, counsellors, and therapists near you with transparent fees.</p></div>
+      <div class="feature-card" onclick="showPage('tools')"><div class="feature-icon" style="background:var(--amber-50)">🧘</div><h3 data-key="f3_h">Wellness tools</h3><p data-key="f3_p">Daily mood tracking, guided breathing, and a personal wellness journal.</p></div>
+      <div class="feature-card" onclick="showPage('community')"><div class="feature-icon" style="background:var(--coral-50)">💬</div><h3 data-key="f4_h">Peer community</h3><p data-key="f4_p">Moderated, confidential forums where Ugandans share experiences and support each other.</p></div>
+      <div class="feature-card" onclick="openModal('crisisModal')"><div class="feature-icon" style="background:var(--teal-50)">🆘</div><h3 data-key="f5_h">Crisis support</h3><p data-key="f5_p">Immediate help — trained counsellors available 24/7 via chat, call, or SMS.</p></div>
+      <div class="feature-card"><div class="feature-icon" style="background:var(--green-50)">🌍</div><h3 data-key="f6_h">22 Ugandan languages</h3><p data-key="f6_p">Content in Luganda, Runyankole, Acholi, Ateso, Lusoga, Lugbara, Langi, and many more.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== RESOURCES ===== -->
+<div id="resources" class="page">
+  <div class="section">
+    <div class="section-label" data-key="res_label">Resource hub</div>
+    <div class="section-title" data-key="res_title">Learn, understand, and grow</div>
+    <div class="section-sub" data-key="res_sub">Evidence-based articles and guides — written for Ugandan communities.</div>
+    <div class="resources-grid">
+      <div class="resource-card" onclick="openArticle('depression')"><div class="resource-tag" style="background:var(--green-50);color:var(--green-800)" data-key="rtag1">Depression</div><h3 data-key="rc1_h">Understanding depression in Uganda</h3><p data-key="rc1_p">How depression presents across cultures, common symptoms, and when to seek professional help.</p></div>
+      <div class="resource-card" onclick="openArticle('anxiety')"><div class="resource-tag" style="background:var(--teal-50);color:var(--teal-800)" data-key="rtag2">Anxiety</div><h3 data-key="rc2_h">Managing anxiety and worry</h3><p data-key="rc2_p">Practical strategies grounded in clinical evidence and Ugandan cultural context.</p></div>
+      <div class="resource-card" onclick="openArticle('trauma')"><div class="resource-tag" style="background:var(--amber-50);color:var(--amber-800)" data-key="rtag3">Trauma</div><h3 data-key="rc3_h">Healing from trauma and grief</h3><p data-key="rc3_p">Understanding trauma responses and small steps toward healing — in your own time.</p></div>
+      <div class="resource-card" onclick="openArticle('family')"><div class="resource-tag" style="background:var(--coral-50);color:var(--coral-800)" data-key="rtag4">Family</div><h3 data-key="rc4_h">Supporting a loved one with mental illness</h3><p data-key="rc4_p">How families can provide meaningful support while protecting their own wellbeing.</p></div>
+      <div class="resource-card" onclick="openArticle('youth')"><div class="resource-tag" style="background:var(--green-50);color:var(--green-800)" data-key="rtag5">Youth</div><h3 data-key="rc5_h">Mental health for students and young adults</h3><p data-key="rc5_p">Navigating academic pressure, relationships, and the transition to adulthood.</p></div>
+      <div class="resource-card" onclick="openArticle('stigma')"><div class="resource-tag" style="background:var(--teal-50);color:var(--teal-800)" data-key="rtag6">Stigma</div><h3 data-key="rc6_h">Breaking the silence: mental health stigma</h3><p data-key="rc6_p">Why stigma exists in Ugandan communities and how we can change the conversation.</p></div>
+    </div>
+    <div class="assess-box">
+      <h3 data-key="assess_h">Self-assessment tool</h3>
+      <p data-key="assess_p">Not sure what you're experiencing? Our short questionnaire can guide you to the right resources. This is not a clinical diagnosis.</p>
+      <button class="btn-primary" style="font-size:13.5px;padding:10px 22px" onclick="openModal('assessModal')" data-key="assess_btn">Start self-assessment</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PROVIDERS ===== -->
+<div id="providers" class="page">
+  <div class="section">
+    <div class="section-label" data-key="prov_label">Find help</div>
+    <div class="section-title" data-key="prov_title">Verified mental health professionals</div>
+    <div class="section-sub" data-key="prov_sub">All providers are background-checked and licensed. Filter by location, language, or specialty.</div>
+    <div class="filters">
+      <select id="districtFilter" onchange="filterProviders()"><option value="">All districts</option><option>Kampala</option><option>Wakiso</option><option>Mukono</option><option>Gulu</option><option>Mbarara</option><option>Lira</option><option>Jinja</option><option>Mbale</option><option>Fort Portal</option></select>
+      <select id="specFilter" onchange="filterProviders()"><option value="">All specialties</option><option>Depression &amp; Anxiety</option><option>Trauma &amp; PTSD</option><option>Addiction</option><option>Child &amp; Adolescent</option><option>Gender-Based Violence</option></select>
+      <select id="modeFilter" onchange="filterProviders()"><option value="">All modes</option><option>In-person</option><option>Telemedicine</option></select>
+      <input id="provSearch" type="text" placeholder="Search by name or language..." oninput="filterProviders()" style="border-radius:99px;min-width:220px">
+    </div>
+    <div class="providers-grid" id="providersGrid">
+      <div class="provider-card" data-district="Kampala" data-spec="Depression &amp; Anxiety" data-mode="In-person,Telemedicine" data-langs="Luganda,English" data-name="diana nakato">
+        <div class="provider-avatar" style="background:var(--green-50);color:var(--green-800)">DN</div>
+        <h3>Dr. Diana Nakato</h3><div class="role">Clinical Psychologist</div>
+        <div class="location">📍 Kampala · In-person &amp; Telemedicine</div>
+        <div class="langs"><span class="lang-badge">Luganda</span><span class="lang-badge">English</span></div>
+        <div class="fee">From UGX 50,000 / session</div>
+        <button class="consult-btn" onclick="openBooking('Dr. Diana Nakato','Clinical Psychologist','Kampala')">Book consultation</button>
+      </div>
+      <div class="provider-card" data-district="Gulu" data-spec="Trauma &amp; PTSD" data-mode="In-person" data-langs="Acholi,English" data-name="james okello">
+        <div class="provider-avatar" style="background:var(--teal-50);color:var(--teal-800)">JO</div>
+        <h3>James Okello, MSc</h3><div class="role">Counselling Psychologist</div>
+        <div class="location">📍 Gulu · In-person</div>
+        <div class="langs"><span class="lang-badge">Acholi</span><span class="lang-badge">English</span></div>
+        <div class="fee">From UGX 35,000 / session</div>
+        <button class="consult-btn" onclick="openBooking('James Okello, MSc','Counselling Psychologist','Gulu')">Book consultation</button>
+      </div>
+      <div class="provider-card" data-district="Mbarara" data-spec="Depression &amp; Anxiety" data-mode="Telemedicine" data-langs="Runyankole,English" data-name="sarah mwesigye">
+        <div class="provider-avatar" style="background:var(--amber-50);color:var(--amber-800)">SM</div>
+        <h3>Dr. Sarah Mwesigye</h3><div class="role">Psychiatrist</div>
+        <div class="location">📍 Mbarara · Telemedicine</div>
+        <div class="langs"><span class="lang-badge">Runyankole</span><span class="lang-badge">English</span></div>
+        <div class="fee">From UGX 80,000 / session</div>
+        <button class="consult-btn" onclick="openBooking('Dr. Sarah Mwesigye','Psychiatrist','Mbarara')">Book consultation</button>
+      </div>
+      <div class="provider-card" data-district="Kampala" data-spec="Trauma &amp; PTSD" data-mode="In-person,Telemedicine" data-langs="Luganda,English" data-name="ruth kamya">
+        <div class="provider-avatar" style="background:var(--coral-50);color:var(--coral-800)">RK</div>
+        <h3>Ruth Kamya, MA</h3><div class="role">Trauma Counsellor</div>
+        <div class="location">📍 Kampala · In-person &amp; Telemedicine</div>
+        <div class="langs"><span class="lang-badge">Luganda</span><span class="lang-badge">English</span></div>
+        <div class="fee">From UGX 40,000 / session</div>
+        <button class="consult-btn" onclick="openBooking('Ruth Kamya, MA','Trauma Counsellor','Kampala')">Book consultation</button>
+      </div>
+      <div class="provider-card" data-district="Mukono" data-spec="Addiction" data-mode="In-person" data-langs="Luganda,Lusoga,English" data-name="peter mugisha">
+        <div class="provider-avatar" style="background:var(--green-50);color:var(--green-800)">PM</div>
+        <h3>Peter Mugisha, BA</h3><div class="role">Addiction Counsellor</div>
+        <div class="location">📍 Mukono · In-person</div>
+        <div class="langs"><span class="lang-badge">Luganda</span><span class="lang-badge">Lusoga</span><span class="lang-badge">English</span></div>
+        <div class="fee">From UGX 30,000 / session</div>
+        <button class="consult-btn" onclick="openBooking('Peter Mugisha, BA','Addiction Counsellor','Mukono')">Book consultation</button>
+      </div>
+      <div class="provider-card" data-district="Lira" data-spec="Depression &amp; Anxiety" data-mode="In-person" data-langs="Langi,Acholi,English" data-name="agnes opio">
+        <div class="provider-avatar" style="background:var(--teal-50);color:var(--teal-800)">AO</div>
+        <h3>Agnes Opio, MSW</h3><div class="role">Social Worker &amp; Counsellor</div>
+        <div class="location">📍 Lira · In-person</div>
+        <div class="langs"><span class="lang-badge">Langi</span><span class="lang-badge">Acholi</span><span class="lang-badge">English</span></div>
+        <div class="fee">From UGX 25,000 / session</div>
+        <button class="consult-btn" onclick="openBooking('Agnes Opio, MSW','Social Worker & Counsellor','Lira')">Book consultation</button>
+      </div>
+      <div class="provider-card" data-district="Jinja" data-spec="Child &amp; Adolescent" data-mode="In-person,Telemedicine" data-langs="Lusoga,Luganda,English" data-name="grace naigaga">
+        <div class="provider-avatar" style="background:var(--coral-50);color:var(--coral-800)">GN</div>
+        <h3>Grace Naigaga, PhD</h3><div class="role">Child &amp; Adolescent Psychologist</div>
+        <div class="location">📍 Jinja · In-person &amp; Telemedicine</div>
+        <div class="langs"><span class="lang-badge">Lusoga</span><span class="lang-badge">Luganda</span><span class="lang-badge">English</span></div>
+        <div class="fee">From UGX 60,000 / session</div>
+        <button class="consult-btn" onclick="openBooking('Grace Naigaga, PhD','Child & Adolescent Psychologist','Jinja')">Book consultation</button>
+      </div>
+      <div class="provider-card" data-district="Mbale" data-spec="Trauma &amp; PTSD" data-mode="In-person" data-langs="Lugisu,Ateso,English" data-name="ibrahim wafula">
+        <div class="provider-avatar" style="background:var(--amber-50);color:var(--amber-800)">IW</div>
+        <h3>Ibrahim Wafula, MSc</h3><div class="role">Trauma Specialist</div>
+        <div class="location">📍 Mbale · In-person</div>
+        <div class="langs"><span class="lang-badge">Lugisu</span><span class="lang-badge">Ateso</span><span class="lang-badge">English</span></div>
+        <div class="fee">From UGX 45,000 / session</div>
+        <button class="consult-btn" onclick="openBooking('Ibrahim Wafula, MSc','Trauma Specialist','Mbale')">Book consultation</button>
+      </div>
+      <div class="provider-card" data-district="Fort Portal" data-spec="Gender-Based Violence" data-mode="In-person,Telemedicine" data-langs="Rutooro,Rukiga,English" data-name="florence kyomugisha">
+        <div class="provider-avatar" style="background:var(--green-50);color:var(--green-800)">FK</div>
+        <h3>Florence Kyomugisha, MA</h3><div class="role">GBV Counsellor</div>
+        <div class="location">📍 Fort Portal · In-person &amp; Telemedicine</div>
+        <div class="langs"><span class="lang-badge">Rutooro</span><span class="lang-badge">Rukiga</span><span class="lang-badge">English</span></div>
+        <div class="fee">From UGX 35,000 / session</div>
+        <button class="consult-btn" onclick="openBooking('Florence Kyomugisha, MA','GBV Counsellor','Fort Portal')">Book consultation</button>
+      </div>
+    </div>
+    <div id="noProviders" style="display:none;text-align:center;padding:2rem;color:var(--text2);font-size:14px">No providers match your filters. Try adjusting your search.</div>
+  </div>
+</div>
+
+<!-- ===== TOOLS ===== -->
+<div id="tools" class="page">
+  <div class="section">
+    <div class="section-label" data-key="tools_label">Wellness tools</div>
+    <div class="section-title" data-key="tools_title">Small steps, every day</div>
+    <div class="section-sub" data-key="tools_sub">Simple, private tools to help you check in and build healthy habits.</div>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <h3 data-key="mood_h">Daily mood check-in</h3>
+        <p data-key="mood_p">How are you feeling today? Tracking your mood helps you spot patterns and understand your mental health better.</p>
+        <div class="mood-row">
+          <button class="mood-btn" onclick="selectMood(this,0)" title="Very bad">😞</button>
+          <button class="mood-btn" onclick="selectMood(this,1)" title="Bad">😕</button>
+          <button class="mood-btn" onclick="selectMood(this,2)" title="Okay">😐</button>
+          <button class="mood-btn" onclick="selectMood(this,3)" title="Good">🙂</button>
+          <button class="mood-btn" onclick="selectMood(this,4)" title="Great">😊</button>
+        </div>
+        <div class="mood-msg" id="moodMsg"></div>
+        <div class="mood-history" id="moodHistoryLabel" style="display:none">This week:</div>
+        <div class="mood-dots" id="moodDots"></div>
+      </div>
+      <div class="tool-card">
+        <h3 data-key="breath_h">Guided breathing</h3>
+        <p data-key="breath_p">A 4-7-8 breathing exercise to calm your nervous system in moments of stress or anxiety.</p>
+        <button class="tool-btn" id="breathBtn" onclick="toggleBreath()" data-key="breath_start">Start breathing exercise</button>
+        <div id="breathPhase"></div>
+        <div id="breathCount"></div>
+        <div id="breathBar"><div id="breathFill"></div></div>
+      </div>
+      <div class="tool-card">
+        <h3 data-key="coping_h">Coping strategies</h3>
+        <p data-key="coping_p">Evidence-based techniques for managing difficult emotions — from grounding to community support.</p>
+        <button class="tool-btn" onclick="openModal('copingModal')" data-key="coping_btn">Browse strategies</button>
+      </div>
+      <div class="tool-card">
+        <h3 data-key="journal_h">Wellness journal</h3>
+        <p data-key="journal_p">A private space to write your thoughts. Journalling helps process emotions and track progress over time.</p>
+        <textarea class="journal-area" id="journalArea" placeholder="What's on your mind today?" data-key-placeholder="journal_ph"></textarea>
+        <button class="tool-btn" style="margin-top:10px" onclick="saveJournal()" data-key="journal_save">Save entry</button>
+        <div class="journal-entries" id="journalEntries"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== COMMUNITY ===== -->
+<div id="community" class="page">
+  <div class="section">
+    <div class="section-label" data-key="comm_label">Community</div>
+    <div class="section-title" data-key="comm_title">You are not alone</div>
+    <div class="section-sub" data-key="comm_sub">A moderated, confidential space to share and support one another. All posts are anonymous by default.</div>
+    <div class="topic-filters" id="topicFilters">
+      <button class="topic-btn active" data-topic="all" onclick="filterPosts('all')" data-key="t_all">All topics</button>
+      <button class="topic-btn" data-topic="depression" onclick="filterPosts('depression')" data-key="t_dep">Depression</button>
+      <button class="topic-btn" data-topic="anxiety" onclick="filterPosts('anxiety')" data-key="t_anx">Anxiety</button>
+      <button class="topic-btn" data-topic="relationships" onclick="filterPosts('relationships')" data-key="t_rel">Relationships</button>
+      <button class="topic-btn" data-topic="grief" onclick="filterPosts('grief')" data-key="t_grief">Grief</button>
+      <button class="topic-btn" data-topic="work" onclick="filterPosts('work')" data-key="t_work">Work stress</button>
+      <button class="topic-btn" data-topic="family" onclick="filterPosts('family')">Family</button>
+      <button class="topic-btn" data-topic="addiction" onclick="filterPosts('addiction')">Addiction</button>
+    </div>
+    <div id="postsContainer"></div>
+    <div class="post-box">
+      <h3 data-key="share_h">Share your story or ask for support</h3>
+      <select class="post-select" id="postTopic">
+        <option value="general">General / No specific topic</option>
+        <option value="depression">Depression</option>
+        <option value="anxiety">Anxiety</option>
+        <option value="relationships">Relationships</option>
+        <option value="grief">Grief</option>
+        <option value="work">Work stress</option>
+        <option value="family">Family</option>
+        <option value="addiction">Addiction</option>
+      </select>
+      <textarea class="journal-area" id="postText" style="height:80px" placeholder="Write something... your post will be anonymous." data-key-placeholder="share_ph"></textarea>
+      <button class="btn-primary" style="margin-top:10px;font-size:13.5px;padding:10px 22px" onclick="submitPost()" data-key="post_anon">Post anonymously</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CRISIS ===== -->
+<div id="crisis" class="page">
+  <div class="section">
+    <div class="section-label" data-key="crisis_page_label">Crisis support</div>
+    <div class="section-title" data-key="crisis_page_title">We are here, right now</div>
+    <div class="section-sub" data-key="crisis_page_sub">If you or someone you know is in distress, help is available immediately — free, confidential, and available 24/7.</div>
+    <div class="crisis-banner">
+      <div>
+        <h2 data-key="crisis_h2">You matter. Please reach out.</h2>
+        <p data-key="crisis_p">Our trained crisis counsellors are available around the clock. You don't have to go through this alone. Everything you share is confidential.</p>
+        <div class="crisis-btns">
+          <button class="btn-white" onclick="openModal('chatModal')" data-key="chat_now">💬 Chat now</button>
+          <button class="btn-ghost" onclick="sendSMS()" data-key="send_sms">📱 Send SMS</button>
+        </div>
+      </div>
+      <div class="hotlines">
+        <div class="hotline" onclick="callNumber('0800111000')"><div class="hname" data-key="hl1_name">MindBridge helpline</div><div class="hnum">0800 111 000</div></div>
+        <div class="hotline" onclick="callNumber('0414270170')"><div class="hname" data-key="hl2_name">Befrienders Uganda</div><div class="hnum">0414 270 170</div></div>
+        <div class="hotline" onclick="callNumber('999')"><div class="hname" data-key="hl3_name">Police / Emergency</div><div class="hnum">999</div></div>
+      </div>
+    </div>
+    <div class="crisis-tools">
+      <div class="crisis-tool left">
+        <h3 data-key="safety_h">Safety planning</h3>
+        <p data-key="safety_p">A guided tool to help you create a personalised safety plan — identifying warning signs, coping strategies, and who to contact in a crisis.</p>
+        <button class="tool-btn" onclick="openModal('safetyModal')" data-key="safety_btn">Create safety plan</button>
+      </div>
+      <div class="crisis-tool right">
+        <h3 data-key="family_h">For friends and family</h3>
+        <p data-key="family_p">Worried about someone you care about? Learn the warning signs and how to have a supportive conversation about mental health.</p>
+        <button class="tool-btn" onclick="openArticle('family')" data-key="family_btn">Learn more</button>
+      </div>
+    </div>
+    <div class="crisis-note" data-key="crisis_note"><strong>Important:</strong> MindBridge is a support platform, not an emergency service. If there is immediate risk to life, please call 999 or go to your nearest hospital. All conversations with our counsellors are private and confidential.</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-links">
+    <a onclick="showPage('home')" data-key="nav_home">Home</a>
+    <a onclick="showPage('resources')" data-key="nav_resources">Resources</a>
+    <a onclick="showPage('providers')" data-key="nav_providers">Find Help</a>
+    <a onclick="showPage('tools')" data-key="nav_tools">Wellness</a>
+    <a onclick="showPage('community')" data-key="nav_community">Community</a>
+    <a onclick="showPage('crisis')" data-key="nav_crisis">Crisis Support</a>
+    <a onclick="openModal('crisisModal')">📞 Helpline</a>
+  </div>
+  <div class="footer-copy" data-key="footer_copy">MindBridge Uganda · 0800 111 000 (toll-free, 24/7) · <span style="color:var(--green-600);cursor:pointer" onclick="openModal('crisisModal')">Get help now</span></div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<div class="toast" id="toast"></div>
+
+<!-- ========== MODALS ========== -->
+
+<!-- Crisis / Helpline Modal -->
+<div class="modal-overlay" id="crisisModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('crisisModal')">×</button>
+    <div style="text-align:center;margin-bottom:1.1rem">
+      <div style="width:56px;height:56px;border-radius:50%;background:var(--teal-50);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 0.65rem">🆘</div>
+      <h2 data-key="crisis_h2">You matter. Please reach out.</h2>
+      <p style="margin-top:0.35rem" data-key="crisis_p">Our trained crisis counsellors are here around the clock.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0.65rem">
+      <a href="tel:0800111000" style="text-decoration:none">
+        <div class="hotline" style="background:var(--green-50);border-radius:13px;padding:0.9rem;text-align:center;cursor:pointer">
+          <div style="font-size:11px;color:var(--green-800)">MindBridge helpline (toll-free)</div>
+          <div style="font-size:22px;font-weight:500;color:var(--green-600)">0800 111 000</div>
+        </div>
+      </a>
+      <a href="tel:0414270170" style="text-decoration:none">
+        <div class="hotline" style="background:var(--teal-50);border-radius:13px;padding:0.9rem;text-align:center;cursor:pointer">
+          <div style="font-size:11px;color:var(--teal-800)">Befrienders Uganda</div>
+          <div style="font-size:22px;font-weight:500;color:var(--teal-600)">0414 270 170</div>
+        </div>
+      </a>
+      <a href="tel:999" style="text-decoration:none">
+        <div class="hotline" style="background:var(--coral-50);border-radius:13px;padding:0.9rem;text-align:center;cursor:pointer">
+          <div style="font-size:11px;color:var(--coral-800)">Police / Emergency services</div>
+          <div style="font-size:22px;font-weight:500;color:var(--coral-600)">999</div>
+        </div>
+      </a>
+    </div>
+    <button class="btn-primary" style="width:100%;margin-top:1rem" onclick="closeModal('crisisModal');openModal('chatModal')">💬 Chat with a counsellor now</button>
+  </div>
+</div>
+
+<!-- Chat Modal -->
+<div class="modal-overlay" id="chatModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('chatModal')">×</button>
+    <h2>Chat with a counsellor</h2>
+    <p>You are connected to an anonymous, secure chat. A trained counsellor will respond shortly.</p>
+    <div class="chat-window">
+      <div class="chat-messages" id="chatMessages">
+        <div class="chat-bubble them">Hello! I'm Sarah, a trained crisis counsellor at MindBridge. This conversation is completely confidential. How are you feeling today?</div>
+      </div>
+      <div class="chat-input-row">
+        <input class="chat-input" id="chatInput" placeholder="Type your message..." onkeydown="if(event.key==='Enter')sendChat()">
+        <button class="chat-send" onclick="sendChat()">Send</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Booking Modal -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('bookingModal')">×</button>
+    <div id="bookingForm">
+      <h2>Book a consultation</h2>
+      <p id="bookingProviderInfo" style="color:var(--green-600);font-weight:500;margin-bottom:1rem"></p>
+      <div class="modal-section">
+        <div class="modal-label">Your name</div>
+        <input class="modal-input" id="bookName" placeholder="Full name (kept confidential)">
+      </div>
+      <div class="modal-section">
+        <div class="modal-label">Phone / WhatsApp number</div>
+        <input class="modal-input" id="bookPhone" placeholder="e.g. 0772 000 000">
+      </div>
+      <div class="modal-section">
+        <div class="modal-label">Preferred mode</div>
+        <div class="radio-group">
+          <label class="radio-option"><input type="radio" name="bookMode" value="In-person" checked> In-person visit</label>
+          <label class="radio-option"><input type="radio" name="bookMode" value="Telemedicine"> Telemedicine (video/call)</label>
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-label">Preferred time slot</div>
+        <div class="time-slots">
+          <div class="time-slot" onclick="selectSlot(this)">Mon 9:00 AM</div>
+          <div class="time-slot" onclick="selectSlot(this)">Mon 2:00 PM</div>
+          <div class="time-slot" onclick="selectSlot(this)">Tue 10:00 AM</div>
+          <div class="time-slot" onclick="selectSlot(this)">Wed 11:00 AM</div>
+          <div class="time-slot" onclick="selectSlot(this)">Thu 3:00 PM</div>
+          <div class="time-slot" onclick="selectSlot(this)">Fri 9:00 AM</div>
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-label">Brief reason for visit (optional)</div>
+        <textarea class="modal-textarea" id="bookReason" placeholder="e.g. anxiety, stress, grief..."></textarea>
+      </div>
+      <div class="modal-section">
+        <div class="modal-label">Payment via</div>
+        <select class="modal-select">
+          <option>MTN Mobile Money</option>
+          <option>Airtel Money</option>
+          <option>Cash at clinic</option>
+          <option>Waived (financial hardship)</option>
+        </select>
+      </div>
+      <button class="btn-primary" style="width:100%;margin-top:0.5rem" onclick="confirmBooking()">Confirm booking</button>
+    </div>
+    <div class="success-msg" id="bookingSuccess">
+      <div class="check-circle">✓</div>
+      <h3>Booking confirmed!</h3>
+      <p>You'll receive an SMS confirmation shortly. Your counsellor will call you to confirm the appointment time.</p>
+      <button class="btn-primary" style="margin-top:1rem" onclick="closeModal('bookingModal')">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- Assessment Modal -->
+<div class="modal-overlay" id="assessModal">
+  <div class="modal modal-wide">
+    <button class="modal-close" onclick="closeModal('assessModal');resetAssessment()">×</button>
+    <div id="assessContent">
+      <h2>Mental health self-assessment</h2>
+      <p>Answer honestly — there are no right or wrong answers. This takes about 2 minutes and is not a clinical diagnosis.</p>
+      <div class="quiz-progress"><div class="quiz-progress-fill" id="quizProgress" style="width:0%"></div></div>
+      <div id="quizBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Coping Modal -->
+<div class="modal-overlay" id="copingModal">
+  <div class="modal modal-wide">
+    <button class="modal-close" onclick="closeModal('copingModal')">×</button>
+    <h2>Coping strategies library</h2>
+    <p>Evidence-based techniques adapted for Ugandan contexts.</p>
+    <div style="display:flex;flex-direction:column;gap:0.9rem">
+      <div class="safety-step"><div style="font-weight:500;margin-bottom:0.4rem">🌱 Grounding — 5-4-3-2-1 technique</div><div style="font-size:13px;color:var(--text2)">Name 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell, 1 you can taste. This brings you back to the present moment.</div></div>
+      <div class="safety-step"><div style="font-weight:500;margin-bottom:0.4rem">🤝 Talk to someone you trust</div><div style="font-size:13px;color:var(--text2)">In Ugandan culture, elders, aunties, and religious leaders can be powerful sources of support. You don't need to share everything — just being with someone helps.</div></div>
+      <div class="safety-step"><div style="font-weight:500;margin-bottom:0.4rem">🚶 Take a walk or do light movement</div><div style="font-size:13px;color:var(--text2)">Even 10 minutes of walking helps release stress hormones. Many Ugandans find walking to a church, mosque, or garden calming.</div></div>
+      <div class="safety-step"><div style="font-weight:500;margin-bottom:0.4rem">✍️ Write or draw your feelings</div><div style="font-size:13px;color:var(--text2)">You don't need to be a writer. Even drawing shapes or writing one word can help release emotions safely.</div></div>
+      <div class="safety-step"><div style="font-weight:500;margin-bottom:0.4rem">🙏 Prayer or meditation</div><div style="font-size:13px;color:var(--text2)">For many Ugandans, faith is a strong foundation. Spending time in prayer or quiet meditation can restore calm and perspective.</div></div>
+      <div class="safety-step"><div style="font-weight:500;margin-bottom:0.4rem">💧 Drink water and rest</div><div style="font-size:13px;color:var(--text2)">Basic self-care is powerful. Dehydration and lack of sleep significantly worsen mental health symptoms.</div></div>
+      <div class="safety-step"><div style="font-weight:500;margin-bottom:0.4rem">📞 Call MindBridge</div><div style="font-size:13px;color:var(--text2)">When strategies aren't enough, reach out. 0800 111 000 is free, confidential, and available 24/7.</div></div>
+    </div>
+    <button class="btn-primary" style="margin-top:1rem;width:100%" onclick="closeModal('copingModal')">Got it, thank you</button>
+  </div>
+</div>
+
+<!-- Article Modal -->
+<div class="modal-overlay" id="articleModal">
+  <div class="modal modal-wide">
+    <button class="modal-close" onclick="closeModal('articleModal')">×</button>
+    <div id="articleContent"></div>
+  </div>
+</div>
+
+<!-- Safety Plan Modal -->
+<div class="modal-overlay" id="safetyModal">
+  <div class="modal modal-wide">
+    <button class="modal-close" onclick="closeModal('safetyModal')">×</button>
+    <div id="safetyPlanForm">
+      <h2>Create your safety plan</h2>
+      <p>A personal safety plan helps you navigate difficult moments. Fill in what feels right — you can update it anytime.</p>
+      <div class="safety-step">
+        <h4><div class="step-num">1</div> Warning signs I notice in myself</h4>
+        <textarea class="modal-textarea" id="sp1" placeholder="e.g. I stop eating, I withdraw from family, I can't sleep..."></textarea>
+      </div>
+      <div class="safety-step">
+        <h4><div class="step-num">2</div> Things I can do on my own to cope</h4>
+        <textarea class="modal-textarea" id="sp2" placeholder="e.g. Go for a walk, pray, write in my journal, listen to music..."></textarea>
+      </div>
+      <div class="safety-step">
+        <h4><div class="step-num">3</div> People I can talk to (name &amp; contact)</h4>
+        <textarea class="modal-textarea" id="sp3" placeholder="e.g. Aunt Sarah - 0772..., My pastor - 0700..."></textarea>
+      </div>
+      <div class="safety-step">
+        <h4><div class="step-num">4</div> Professionals I can call</h4>
+        <textarea class="modal-textarea" id="sp4" placeholder="MindBridge: 0800 111 000&#10;My counsellor: ...&#10;Befrienders: 0414 270 170"></textarea>
+      </div>
+      <div class="safety-step">
+        <h4><div class="step-num">5</div> Ways to make my environment safer</h4>
+        <textarea class="modal-textarea" id="sp5" placeholder="e.g. Ask a family member to check on me, remove harmful items from reach..."></textarea>
+      </div>
+      <div class="safety-step">
+        <h4><div class="step-num">6</div> My reason to stay safe</h4>
+        <textarea class="modal-textarea" id="sp6" placeholder="What gives you strength? Your children, your faith, your goals..."></textarea>
+      </div>
+      <div style="display:flex;gap:0.65rem;margin-top:0.5rem">
+        <button class="btn-primary" style="flex:1" onclick="saveSafetyPlan()">Save my plan</button>
+        <button class="btn-outline" style="flex:1" onclick="printSafetyPlan()">Print / Download</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SMS Modal -->
+<div class="modal-overlay" id="smsModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('smsModal')">×</button>
+    <h2>Send a crisis SMS</h2>
+    <p>Text us — a counsellor will respond within minutes. This service is free and confidential.</p>
+    <div class="modal-section">
+      <div class="modal-label">Your message</div>
+      <textarea class="modal-textarea" id="smsText" placeholder="Type your message here..."></textarea>
+    </div>
+    <p style="font-size:12px;color:var(--text3);margin-bottom:0.9rem">We'll send you a reply from 8400. Your number is never shared. You can also text directly to <strong>8400</strong>.</p>
+    <button class="btn-primary" style="width:100%" onclick="confirmSMS()">Send message</button>
+  </div>
+</div>
+
+<script>
+// ===================== TRANSLATIONS =====================
+const T = {
+  en:{nav_home:"Home",nav_resources:"Resources",nav_providers:"Find Help",nav_tools:"Wellness",nav_community:"Community",nav_crisis:"Crisis Support",nav_cta:"Get help now",badge_home:"Uganda's mental health platform",hero_h1:'You don\'t have to carry this <em>alone</em>',hero_p:"MindBridge connects Ugandans with mental health resources, qualified professionals, and a community that understands — in the languages you speak.",hero_btn1:"Explore resources",hero_btn2:"Find a counsellor",stat1:"Ugandans affected by mental health conditions",stat2:"Of disease burden in Uganda is mental health",stat3:"People supported this month",stat4:"Verified mental health professionals",crisis_label:"Crisis helpline — available 24/7",feat_label:"What we offer",feat_title:"Everything you need, in one place",feat_sub:"From self-help articles to professional therapy — in your local language.",f1_h:"Resource hub",f1_p:"Educational articles, self-assessments, and guides on depression, anxiety, trauma — in local languages.",f2_h:"Provider directory",f2_p:"Find verified psychiatrists, counsellors, and therapists near you with transparent fees.",f3_h:"Wellness tools",f3_p:"Daily mood tracking, guided breathing, and a personal wellness journal.",f4_h:"Peer community",f4_p:"Moderated, confidential forums where Ugandans share experiences and support each other.",f5_h:"Crisis support",f5_p:"Immediate help — trained counsellors available 24/7 via chat, call, or SMS.",f6_h:"22 Ugandan languages",f6_p:"Content in Luganda, Runyankole, Acholi, Ateso, Lusoga, Lugbara, Langi, and many more.",res_label:"Resource hub",res_title:"Learn, understand, and grow",res_sub:"Evidence-based articles and guides — written for Ugandan communities.",rtag1:"Depression",rtag2:"Anxiety",rtag3:"Trauma",rtag4:"Family",rtag5:"Youth",rtag6:"Stigma",rc1_h:"Understanding depression in Uganda",rc1_p:"How depression presents across cultures, common symptoms, and when to seek professional help.",rc2_h:"Managing anxiety and worry",rc2_p:"Practical strategies grounded in clinical evidence and Ugandan cultural context.",rc3_h:"Healing from trauma and grief",rc3_p:"Understanding trauma responses and small steps toward healing — in your own time.",rc4_h:"Supporting a loved one with mental illness",rc4_p:"How families can provide meaningful support while protecting their own wellbeing.",rc5_h:"Mental health for students and young adults",rc5_p:"Navigating academic pressure, relationships, and the transition to adulthood.",rc6_h:"Breaking the silence: mental health stigma",rc6_p:"Why stigma exists in Ugandan communities and how we can change the conversation.",assess_h:"Self-assessment tool",assess_p:"Not sure what you're experiencing? Our short questionnaire can guide you to the right resources. This is not a clinical diagnosis.",assess_btn:"Start self-assessment",prov_label:"Find help",prov_title:"Verified mental health professionals",prov_sub:"All providers are background-checked and licensed. Filter by location, language, or specialty.",tools_label:"Wellness tools",tools_title:"Small steps, every day",tools_sub:"Simple, private tools to help you check in and build healthy habits.",mood_h:"Daily mood check-in",mood_p:"How are you feeling today? Tracking your mood helps you spot patterns and understand your mental health better.",mood_msgs:["That sounds really hard. Consider reaching out to a counsellor.","It's okay to have bad days. Be gentle with yourself.","Steady days matter too. Keep going.","Good to hear! Keep nurturing your wellbeing.","Wonderful! Share what's working in the community."],breath_h:"Guided breathing",breath_p:"A 4-7-8 breathing exercise to calm your nervous system in moments of stress or anxiety.",breath_start:"Start breathing exercise",breath_stop:"Stop",breath_phases:["Breathe in","Hold","Breathe out"],coping_h:"Coping strategies",coping_p:"Evidence-based techniques for managing difficult emotions — from grounding to community support.",coping_btn:"Browse strategies",journal_h:"Wellness journal",journal_ph:"What's on your mind today?",journal_save:"Save entry",journal_p:"A private space to write your thoughts. Journalling helps process emotions and track progress over time.",comm_label:"Community",comm_title:"You are not alone",comm_sub:"A moderated, confidential space to share and support one another. All posts are anonymous by default.",t_all:"All topics",t_dep:"Depression",t_anx:"Anxiety",t_rel:"Relationships",t_grief:"Grief",t_work:"Work stress",share_h:"Share your story or ask for support",share_ph:"Write something... your post will be anonymous.",post_anon:"Post anonymously",crisis_page_label:"Crisis support",crisis_page_title:"We are here, right now",crisis_page_sub:"If you or someone you know is in distress, help is available immediately — free, confidential, and available 24/7.",crisis_h2:"You matter. Please reach out.",crisis_p:"Our trained crisis counsellors are available around the clock. You don't have to go through this alone. Everything you share is confidential.",chat_now:"💬 Chat now",send_sms:"📱 Send SMS",hl1_name:"MindBridge helpline",hl2_name:"Befrienders Uganda",hl3_name:"Police / Emergency",safety_h:"Safety planning",safety_p:"A guided tool to help you create a personalised safety plan — identifying warning signs, coping strategies, and who to contact in a crisis.",safety_btn:"Create safety plan",family_h:"For friends and family",family_p:"Worried about someone you care about? Learn the warning signs and how to have a supportive conversation about mental health.",family_btn:"Learn more",crisis_note:"<strong>Important:</strong> MindBridge is a support platform, not an emergency service. If there is immediate risk to life, please call 999 or go to your nearest hospital. All conversations with our counsellors are private and confidential.",footer_copy:"MindBridge Uganda · 0800 111 000 (toll-free, 24/7)"},
+
+  lg:{nav_home:"Amaanyi",nav_resources:"Obuyambi",nav_providers:"Noonya Obuyambi",nav_tools:"Obulamu",nav_community:"Ekibiina",nav_crisis:"Obuyambi bw'Amangu",nav_cta:"Noonya obuyambi kati",badge_home:"Eggwanga ly'obulamu bw'obwongo mu Uganda",hero_h1:'Tolina okutwala ensonga eno <em>wekka</em>',hero_p:"MindBridge yegatta n'Abauganda n'ebintu by'obulamu bw'obwongo, abamanyi abakakasizibwa, n'ekibiina ekitegeera — mu nnimi gy'oyogera.",hero_btn1:"Kebera obuyambi",hero_btn2:"Noonya omwogezi",stat1:"Abauganda abakwatibwa emigaso gy'obulamu bw'obwongo",stat2:"Ebbanga ly'obulwadde mu Uganda lya obulamu bw'obwongo",stat3:"Abantu abayambirizibwa mu mwezi guno",stat4:"Abamanyi b'obulamu bw'obwongo abakakasizibwa",crisis_label:"Simu y'obuyambi — nabbula awa 24/7",feat_label:"Kye tukuwa",feat_title:"Byonna by'weetaaga, mu kifo kimu",feat_sub:"Okuva ku birungo eby'okweyamba okutuuka ku ddawa ya ssekibiina — mu nnimi yo.",f1_h:"Ekisumuluzo ky'Ebintu",f1_p:"Ebitabo eby'okuyigiriza, okwekeneenya, n'enteekateeka ku bugayaavu, okutya, obulumi — mu nnimi ez'ensi.",f2_h:"Eriŋŋirira ly'Abaawadde",f2_p:"Noonya abasawo abakakasizibwa, abavuganya n'abasawo abakusingako — n'empeera ennaafu.",f3_h:"Ebikozesebwa by'Obulamu",f3_p:"Okukwatirirako obulamu bwa buli lunaku, okuwummula okuyoberwa, n'ddiini yako y'obulamu.",f4_h:"Ekibiina ky'Abantu",f4_p:"Emikolo emigemerwa, eyama ey'Abauganda okugabana n'okweyamba mu bwenkanya.",f5_h:"Obuyambi bw'Amangu",f5_p:"Obuyambi obutuufu — abavuganya bali nabbula awa 24/7 ku simu, okukuba, oba SMS.",f6_h:"Nnimi 22 z'Uganda",f6_p:"Ebintu biri mu Luganda, Runyankole, Acholi, Ateso, Lusoga, Lugbara, Langi, n'ebirala.",res_label:"Ekisumuluzo ky'Ebintu",res_title:"Yiga, tegeera, n'okula",res_sub:"Ebitabo ebibeera ku bujjukufu — ebyawandiikibwa eri emirimu gy'Abauganda.",rtag1:"Obugayaavu",rtag2:"Okutya",rtag3:"Obulumi",rtag4:"Amawanga",rtag5:"Abalala",rtag6:"Okwejjusa",rc1_h:"Okutegeerera obugayaavu mu Uganda",rc1_p:"Engeri obugayaavu gwe bagirimu mu nsi z'enjawulo, ebibaluwa ebigebwa, n'edda olina okusaba obuyambi.",rc2_h:"Okugonjoola okutya n'okubibuuka",rc2_p:"Enteekateeka ezikola ku bujjukufu bwa ddawa n'ensalwa ya nkuluze.",rc3_h:"Okugulumizibwa n'obulumi n'okujjukira",rc3_p:"Okutegeerera ebikolwa by'obulumi n'okutambula obunnyika okutuuka ku bulunzi.",rc4_h:"Okuyamba omuntu ow'okwagala ow'obulwadde bw'obwongo",rc4_p:"Engeri amawanga agassa mu nsi amagezi agatuufu nga aganaabirira obulamu bwabo.",rc5_h:"Obulamu bw'obwongo eri abayizi n'abalala",rc5_p:"Okugonjoola obuzibu bw'okusoma, enkolagana, n'okukyukana okutuuka obukulu mu Uganda.",rc6_h:"Okumenyaanya ekiwummulo: okwejjusa kw'obulamu bw'obwongo",rc6_p:"Lwaki okwejjusa kiri mu bibiina by'Abauganda, n'engeri tweyinza okkyusa okuganira awamu.",assess_h:"Ekikozesebwa ky'okwekeneenya",assess_p:"Tewetegera ky'oba okumanya? Okusuubula kwafe kunafuna okutegeerera obulamu bwo bw'obwongo. Kino si ddawa.",assess_btn:"Tandika okwekeneenya",prov_label:"Noonya obuyambi",prov_title:"Abamanyi b'obulamu bw'obwongo abakakasizibwa",prov_sub:"Abaawadde bonna bakakasizibwa. Sara oku kifo, olulimi, oba ekyetaago.",tools_label:"Ebikozesebwa by'obulamu",tools_title:"Ensereko entono, buli lunaku",tools_sub:"Ebikozesebwa eby'obwegendereza okukunywezeeza okwekeneenya.",mood_h:"Okwekeneenya kw'obulamu bwa buli lunaku",mood_p:"Bwoba otya leero? Okukwatirirako obulamu bwo bwa buli lunaku kukuyamba okutegeerera ebigambo.",mood_msgs:["Eyo kizibu nnyo. Lowooza ku kusaba omuvuganya.","Kya kiwanvu okuba n'ennaku emibi. Goberera.","Ennaku z'okutereera zirina omugaso. Genda.","Nsanyuse okuwulira! Nyigiriza obulamu bwo.","Kiyamba nnyo! Gaba mu kibiina."],breath_h:"Okuwummula okuyoberwa",breath_p:"Ekikozesebwa eky'okuwummula 4-7-8 okukerekereza obuzibu.",breath_start:"Tandika okuwummula",breath_stop:"Yimirira",breath_phases:["Yingiza empewo","Eteeka","Fuluma empewo"],coping_h:"Olukalala lw'enteekateeka z'okugonjoola",coping_p:"Enteekateeka ezikola ku bujjukufu ery'okugonjoola obukolimba bw'empewo.",coping_btn:"Kebera enteekateeka",journal_h:"Ddiini y'obulamu",journal_ph:"Kiki ekiri mu mutima gwo leero?",journal_save:"Bikka ebijanjiira",journal_p:"Ekifo ekyama eby'okuwandiika okuyamba okusaliramu obukolimba.",comm_label:"Ekibiina",comm_title:"Tolina wekka",comm_sub:"Ekifo ekyama ey'Abauganda okugabana. Ebigambo byonna bibeera nga bitayinzibwa okumanya.",t_all:"Ebirowoozo byonna",t_dep:"Obugayaavu",t_anx:"Okutya",t_rel:"Enkolagana",t_grief:"Okujjukira",t_work:"Obuzibu bw'omulimu",share_h:"Gaba eky'obulamu bwo oba saba obuyambi",share_ph:"Wandiika kintu... ebigambo byo bibeera nga bitayinzibwa okumanya.",post_anon:"Bika nga bitayinzibwa okumanya",crisis_page_label:"Obuyambi bw'amangu",crisis_page_title:"Tuli wano, kati",crisis_page_sub:"Bw'oba oba omuntu ogumanya ali mu ennaku, obuyambi buliwo mangu — butalipwa, ekyama, era buliwo nabbula awa 24/7.",crisis_h2:"Oli wa omugaso. Saba obuyambi.",crisis_p:"Abavuganya baffe abayigirirwa bali nabbula awa 24/7. Tolina kugita mu kino wekka.",chat_now:"💬 Kuba kati",send_sms:"📱 Simu SMS",hl1_name:"Simu ya MindBridge",hl2_name:"Befrienders Uganda",hl3_name:"Polisi / Obuyambi",safety_h:"Entegeka y'okulowooza ku bulamu",safety_p:"Ekikozesebwa ekikuteekateeka okukola entegeka yako y'okulowooza — okusala ebibaluwa.",safety_btn:"Kola entegeka y'okulowooza",family_h:"Eri abooluganda n'amawanga",family_p:"Okutya ku mutuuze owe okwagala? Yiga ebibaluwa n'engeri okuyamba.",family_btn:"Yiga ebirala",crisis_note:"<strong>Okumanya okuby'omugaso:</strong> MindBridge ye platform y'obuyambi, si laamu y'amangu. Bw'oba waliwo akabi akaleta obulumi, saba 999 oba genda ku ddwaliro ery'okumpi. Ebiganiririzibwa byonna bikyama.",footer_copy:"MindBridge Uganda · 0800 111 000 (butalipwa, nabbula awa 24/7)"},
+
+  sw:{nav_home:"Nyumbani",nav_resources:"Rasilimali",nav_providers:"Tafuta Msaada",nav_tools:"Ustawi",nav_community:"Jamii",nav_crisis:"Msaada wa Dharura",nav_cta:"Pata msaada sasa",badge_home:"Jukwaa la afya ya akili Uganda",hero_h1:'Huna kubeba hili <em>peke yako</em>',hero_p:"MindBridge inaunganisha Wauganda na rasilimali za afya ya akili, wataalamu waliohitimu, na jamii inayoelewa.",hero_btn1:"Gundua rasilimali",hero_btn2:"Tafuta mshauri",stat1:"Wauganda wanaoathiriwa na hali za afya ya akili",stat2:"Mzigo wa ugonjwa nchini Uganda ni afya ya akili",stat3:"Watu waliosaidiwa mwezi huu",stat4:"Wataalamu wa afya ya akili waliothibitishwa",crisis_label:"Simu ya dharura — inapatikana 24/7",feat_label:"Tunachokutoa",feat_title:"Kila kitu unachohitaji, mahali pamoja",feat_sub:"Kutoka makala za kujisaidia hadi tiba ya kitaalamu — kwa lugha yako.",f1_h:"Kitovu cha rasilimali",f1_p:"Makala ya elimu, tathmini za kibinafsi na miongozo — kwa lugha za mitaa.",f2_h:"Saraka ya watoa huduma",f2_p:"Pata madaktari, washauri na wataalam waliohitimu karibu nawe.",f3_h:"Zana za ustawi",f3_p:"Ufuatiliaji wa hisia za kila siku, kupumua kwa utulivu, na jarida.",f4_h:"Jamii ya wenzako",f4_p:"Vikao vya siri, vilivyosimamiwa ambapo Wauganda wanashiriki uzoefu.",f5_h:"Msaada wa dharura",f5_p:"Msaada wa haraka — washauri waliofunzwa wanapatikana 24/7.",f6_h:"Lugha 22 za Uganda",f6_p:"Maudhui kwa Luganda, Runyankole, Acholi, Ateso, Lusoga, na zaidi.",res_label:"Kitovu cha rasilimali",res_title:"Jifunze, elewa, na kukua",res_sub:"Makala yenye ushahidi — yaliyoandikwa kwa jamii za Uganda.",rtag1:"Unyogovu",rtag2:"Wasiwasi",rtag3:"Kiwewe",rtag4:"Familia",rtag5:"Vijana",rtag6:"Unyanyapaa",rc1_h:"Kuelewa unyogovu Uganda",rc1_p:"Jinsi unyogovu unavyojidhihirisha katika tamaduni tofauti na wakati wa kutafuta msaada.",rc2_h:"Kudhibiti wasiwasi",rc2_p:"Mikakati ya vitendo kulingana na ushahidi wa kimatibabu na muktadha wa Uganda.",rc3_h:"Kupona kutoka kiwewe na huzuni",rc3_p:"Kuelewa majibu ya kiwewe na hatua ndogo za uponyaji — kwa wakati wako.",rc4_h:"Kusaidia mpendwa mwenye ugonjwa wa akili",rc4_p:"Jinsi familia zinavyoweza kutoa msaada wa kweli huku zinalinda ustawi wao.",rc5_h:"Afya ya akili kwa wanafunzi na vijana",rc5_p:"Kukabiliana na shinikizo la masomo, mahusiano, na mpito hadi utu uzima.",rc6_h:"Kuvunja ukimya: unyanyapaa wa afya ya akili",rc6_p:"Kwa nini unyanyapaa upo katika jamii za Uganda na jinsi ya kubadilisha mazungumzo.",assess_h:"Zana ya tathmini ya kibinafsi",assess_p:"Hujui unachopitia? Dodoso letu fupi linaweza kukusaidia kuelewa afya yako ya akili.",assess_btn:"Anza tathmini",prov_label:"Tafuta msaada",prov_title:"Wataalamu wa afya ya akili waliothibitishwa",prov_sub:"Watoa huduma wote wamechunguzwa na wana leseni.",tools_label:"Zana za ustawi",tools_title:"Hatua ndogo, kila siku",tools_sub:"Zana rahisi za faragha kukusaidia kujiangalia na kujenga tabia nzuri.",mood_h:"Ufuatiliaji wa hisia za kila siku",mood_p:"Unajisikiaje leo? Kufuatilia hisia zako kunakusaidia kugundua mifumo.",mood_msgs:["Hiyo inasikika ngumu sana. Fikiria kuwasiliana na mshauri.","Ni sawa kuwa na siku mbaya. Jitreat vizuri.","Siku za utulivu pia zina maana. Endelea.","Vizuri kusikia! Endelea kutunza ustawi wako.","Ajabu! Shiriki kinachofanya kazi kwenye jamii."],breath_h:"Kupumua kwa utulivu",breath_p:"Zoezi la kupumua 4-7-8 kutulia mfumo wa neva wakati wa msongo.",breath_start:"Anza zoezi la kupumua",breath_stop:"Simama",breath_phases:["Pumua ndani","Shikilia","Pumua nje"],coping_h:"Maktaba ya mikakati ya kukabiliana",coping_p:"Mbinu zinazotokana na ushahidi za kudhibiti hisia ngumu.",coping_btn:"Vinjari mikakati",journal_h:"Jarida la ustawi",journal_ph:"Nini kiko akilini mwako leo?",journal_save:"Hifadhi ingizo",journal_p:"Nafasi ya faragha kuandika mawazo yako. Kuandika jarida husaidia kuchakata hisia.",comm_label:"Jamii",comm_title:"Huna peke yako",comm_sub:"Nafasi ya siri, iliyosimamiwa kushiriki na kusaidiana. Machapisho yote ni ya siri.",t_all:"Mada zote",t_dep:"Unyogovu",t_anx:"Wasiwasi",t_rel:"Mahusiano",t_grief:"Huzuni",t_work:"Msongo wa kazi",share_h:"Shiriki hadithi yako au omba msaada",share_ph:"Andika kitu... chapisho lako litakuwa la siri.",post_anon:"Chapisha bila kutajwa",crisis_page_label:"Msaada wa dharura",crisis_page_title:"Tuko hapa, sasa hivi",crisis_page_sub:"Ikiwa wewe au mtu unayemjua yuko katika msongo, msaada unapatikana haraka.",crisis_h2:"Una thamani. Tafadhali wasiliana.",crisis_p:"Washauri wetu wa dharura wako saa zote 24. Huhitaji kupita hii peke yako.",chat_now:"💬 Zungumza sasa",send_sms:"📱 Tuma SMS",hl1_name:"Simu ya MindBridge",hl2_name:"Befrienders Uganda",hl3_name:"Polisi / Dharura",safety_h:"Kupanga usalama",safety_p:"Zana ya kukusaidia kuunda mpango wako wa usalama wa kibinafsi.",safety_btn:"Unda mpango wa usalama",family_h:"Kwa marafiki na familia",family_p:"Unajali mtu unaompenda? Jifunze ishara za onyo na jinsi ya kuzungumza.",family_btn:"Jifunza zaidi",crisis_note:"<strong>Muhimu:</strong> MindBridge ni jukwaa la msaada, si huduma ya dharura. Kama kuna hatari ya haraka kwa maisha, piga simu 999 au nenda hospitali iliyo karibu.",footer_copy:"MindBridge Uganda · 0800 111 000 (bila malipo, 24/7)"},
+
+  rn:{nav_home:"Ahabanza",nav_resources:"Obuyambi",nav_providers:"Shanga Obuyambi",nav_tools:"Obuzima",nav_community:"Ekibiina",nav_crisis:"Obuyambi bw'Amaangu",nav_cta:"Shanga obuyambi hati",badge_home:"Eihanga ry'obuzima bw'omutima mu Uganda",hero_h1:'Nitureebye okutwara ensonga eno <em>wenyine</em>',hero_p:"MindBridge erikwatanisa Abanyauganda n'ebintu by'obuzima bw'omutima, abamanyi abakakasizibwa, n'ekibiina ekitegeera.",hero_btn1:"Rora obuyambi",hero_btn2:"Shanga omuvuganya",stat1:"Abanyauganda abakwatibwa emigaso y'obuzima bw'omutima",stat2:"Ebigenda mu buzima bwa Uganda biri obuzima bw'omutima",stat3:"Abantu abayambirizibwa mu mwezi guno",stat4:"Abamanyi b'obuzima bw'omutima abakakasizibwa",crisis_label:"Simu y'obuyambi — eri 24/7",feat_label:"Kye tuha",feat_title:"Byona ebyetaaga, ahantu hamwe",feat_sub:"Okuva mu birungo by'okweyamba okutuuka ku buvuzi — mu ndimi zo.",f1_h:"Ekisomero ky'Ebintu",f1_p:"Ebitabo by'okuyiga, okwekeneenya, n'entegyekero — mu ndimi z'ensi.",f2_h:"Omugusha w'Abaawadde",f2_p:"Shanga abasawo abakakasizibwa, abavuganya n'abasawo abakusingaho.",f3_h:"Ebikozesebwa by'Obuzima",f3_p:"Okukarabya obuzima bwa buri munsi, okushwera okuyigirwa, n'daftari yawe.",f4_h:"Ekibiina ky'Abantu",f4_p:"Ebiganiro ebigemerwa eby'Abanyauganda okugabana n'okweyambana.",f5_h:"Obuyambi bw'Amaangu",f5_p:"Obuyambi obutuufu — abavuganya bari eri 24/7 ku simu, okukuba, oba SMS.",f6_h:"Ndimi 22 z'Uganda",f6_p:"Ebintu biri mu Luganda, Runyankole, Acholi, Ateso, Lusoga, n'ebindi.",res_label:"Ekisomero ky'Ebintu",res_title:"Yiga, tegeerera, n'okura",res_sub:"Ebitabo ebibeera ku burungi — ebyaandiikibwa eri emirimu gy'Abanyauganda.",rtag1:"Bugayavu",rtag2:"Okutya",rtag3:"Obulumi",rtag4:"Amawanga",rtag5:"Abalala",rtag6:"Okwejonjoola",rc1_h:"Okutegeerera bugayavu mu Uganda",rc1_p:"Engeri bugayavu bugirimu mu nsi enjyaho n'edda olina okusaba obuyambi.",rc2_h:"Okugonjoola okutya n'okubibuuka",rc2_p:"Entegyekero ezikora ku burungi ery'okugonjoola okutya kwa buri munsi.",rc3_h:"Okukira obulumi n'okwebuuza",rc3_p:"Okutegeerera ebikolwa by'obulumi n'okutambula okutuuka ku buhoroho.",rc4_h:"Okuyamba omuntu w'okwagala ufite obulwadde bw'omutima",rc4_p:"Engeri amawanga agashobora okutanga obuyambi obutegeerereka.",rc5_h:"Obuzima bw'omutima eri abayizi n'abalala",rc5_p:"Okugonjoola obuzibu bw'okusoma, enkolagana, n'okukyuka okutuuka obutookye.",rc6_h:"Okutandika okuganira: okwejonjoola kw'obuzima bw'omutima",rc6_p:"Lwaki okwejonjoola kuri mu mirimu gy'Abanyauganda n'engeri tushobora okyusa.",assess_h:"Ekikozesebwa ky'okwekeneenya",assess_p:"Utategeerera kye oba okumanya? Okubuuzibwa kwaitu kukuha okutegeerera obuzima bwo bw'omutima.",assess_btn:"Tandika okwekeneenya",prov_label:"Shanga obuyambi",prov_title:"Abamanyi b'obuzima bw'omutima abakakasizibwa",prov_sub:"Abaawadde bona bakakasizibwa n'oburungi.",tools_label:"Ebikozesebwa by'obuzima",tools_title:"Ensereko entono, buri munsi",tools_sub:"Ebikozesebwa ebyegerwa okukunyweza okwekeneenya.",mood_h:"Okwekeneenya kw'obuzima bwa buri munsi",mood_p:"Olikyo ota leero? Okukarabya obuzima bwo bwa buri munsi kukuyamba okutegeerera ebizooba.",mood_msgs:["Eyo kizibu nnyo. Teeba ku kusaba omuvuganya.","Kya kiwanvu okuba n'emizooba emibi. Goberera.","Emizooba y'okuteera iri n'omugisha. Genda.","Nsanyuse okuwulira! Nyigiriza obuzima bwo.","Kirungi nnyo! Gaba mu kibiina."],breath_h:"Okushwera okuyigirwa",breath_p:"Ekikozesebwa eky'okushwera 4-7-8 okukerekereza ebikolwa by'okutya.",breath_start:"Tandika okushwera",breath_stop:"Eka",breath_phases:["Shwera hamu","Yegumaaho","Fuluma empeyo"],coping_h:"Omugusha w'entegyekero z'okugonjoola",coping_p:"Entegyekero ezikora ku burungi ery'okugonjoola obuzibu bw'omutima.",coping_btn:"Rora entegyekero",journal_h:"Daftari y'obuzima",journal_ph:"Kiki kiri mu mutima gwawe leero?",journal_save:"Bika ebijanjiira",journal_p:"Ahantu hakyama eby'okuwandiika okuyamba okusaliramu obuzibu.",comm_label:"Ekibiina",comm_title:"Urino wenyine",comm_sub:"Ahantu hakyama ery'Abanyauganda okugabana. Ebiganiro byona bibeera nga bitashobori okumanywa.",t_all:"Ebizooba byona",t_dep:"Bugayavu",t_anx:"Okutya",t_rel:"Enkolagana",t_grief:"Okwebuuza",t_work:"Obuzibu bw'omulimu",share_h:"Gaba eky'obuzima bwo oba saba obuyambi",share_ph:"Wandiika kintu... ebiganiro byawe bibeera nga bitashobori okumanywa.",post_anon:"Bika nga bitashobori okumanywa",crisis_page_label:"Obuyambi bw'amaangu",crisis_page_title:"Turi hano, hati",crisis_page_sub:"Bw'oba oba omuuntu ogumanya ali mu nkizo, obuyambi buri hati — butalipiwa, hakyama, era buri eri 24/7.",crisis_h2:"Uri wa omugisha. Saba obuyambi.",crisis_p:"Abavuganya baitu abayigirwa bari eri 24/7. Utoreebye kugita mu kino wenyine.",chat_now:"💬 Kuba hati",send_sms:"📱 Tuma SMS",hl1_name:"Simu ya MindBridge",hl2_name:"Befrienders Uganda",hl3_name:"Polisi / Obuyambi",safety_h:"Entegyekero y'okulowooza ku buzima",safety_p:"Ekikozesebwa ekikuteekateeka okukora entegyekero yawe y'okulowooza.",safety_btn:"Kora entegyekero y'okulowooza",family_h:"Eri abooluganda n'amawanga",family_p:"Okutya ku mutuuze w'okwagala? Yiga ebibaluwa n'engeri okuyamba.",family_btn:"Yiga ebiruga",crisis_note:"<strong>Okumanya okw'omugisha:</strong> MindBridge ye platform y'obuyambi, si laamu y'amaangu. Bw'oba hariho akabi, saba 999 oba genda ku ddwaliro erikusingaho.",footer_copy:"MindBridge Uganda · 0800 111 000 (butalipiwa, eri 24/7)"}
+};
+// Minimal stubs for the other 18 languages — real names + key UI strings
+['ac','la','al','ma','lu','kak','te','ku','gisu','sa','ny','rk','rt','rny','rk2','lsog','lken','lgy'].forEach(code=>{
+  const names={ac:"Acholi",la:"Langi",al:"Alur",ma:"Madi",lu:"Lugbara",kak:"Kakwa",te:"Ateso",ku:"Kupsabiny",gisu:"Lugisu",sa:"Samia",ny:"Nyole",rk:"Rukiga",rt:"Rutooro",rny:"Runyoro",rk2:"Rukungú",lsog:"Lusoga",lken:"Lukenyi",lgy:"Lugwere"};
+  // Each language gets its own name + uses English as base with language note
+  T[code]={...T.en};
+  T[code].badge_home=`Ikwanzi pa pwony ma tye iye Yuganda (${names[code]})`;
+  T[code].nav_home=names[code]==='Acholi'?'Paco':names[code]==='Ateso'?'Edome':names[code]==='Lusoga'?'Amaanyi':'Eka';
+  T[code].nav_cta='Nong kony kombedi';
+  T[code].hero_h1=`Pe ikoŋo kwanyo jami man <em>i keni</em>`;
+  T[code].breath_phases=["Moŋ yweyo","Kum","Wek yweyo"];
+  T[code].mood_msgs=["Meno tek twatwal. Tam pi penyo laŋiyo.","Obedo maber ni nino tye marach. Bed maber.","Nino ma cwiny tye laŋo tye kacel. Cit anyim.","Ber winyo! Mak teko ki ngola ni.","Ber ahinya! Poko i kin dano."];
+});
+
+// ===================== STATE =====================
+let currentLang='en';
+let isDark=false;
+let breathInterval=null;
+let breathPhaseIdx=0;
+let breathCount=0;
+let selectedSlot=null;
+
+// Posts data
+let posts=[
+  {id:1,topic:'depression',text:"I've been feeling very low for weeks and didn't know who to talk to. I finally called the MindBridge helpline and the counsellor really listened. I feel less alone now. Thank you to everyone in this community.",time:"2 hours ago",likes:24,liked:false,replies:[{text:"Thank you for sharing. You are so brave for reaching out. We are all here for you.",time:"1 hour ago"}]},
+  {id:2,topic:'anxiety',text:"Does anyone have experience with anxiety and feeling overwhelmed at work? I'm a student and the pressure is too much sometimes. Would love to hear how others manage it.",time:"5 hours ago",likes:17,liked:false,replies:[{text:"Try the 4-7-8 breathing on this app — it really helped me during exams.",time:"4 hours ago"},{text:"Talking to someone at MindBridge helped me see that my anxiety was normal. You are not weak.",time:"3 hours ago"}]},
+  {id:3,topic:'grief',text:"I lost my brother last year and still find it hard to cope. The grief group on MindBridge has helped me realise grief is not weakness. Sharing with people who understand has made a real difference.",time:"Yesterday",likes:41,liked:false,replies:[{text:"So sorry for your loss. Grief is love with nowhere to go. You are not alone in this.",time:"Yesterday"}]},
+  {id:4,topic:'family',text:"My parents don't believe in mental health support — they say just pray about it. Has anyone managed to talk to traditional parents about this? I really need professional help.",time:"2 days ago",likes:33,liked:false,replies:[{text:"Many of us face this. Try framing it as 'talking to a wise counsellor' — that's more familiar to elders.",time:"2 days ago"},{text:"You can also call MindBridge anonymously so your family doesn't need to know yet.",time:"2 days ago"}]},
+  {id:5,topic:'addiction',text:"I've been struggling with alcohol for 3 years. Today is my 30th day sober. Just wanted to tell someone because I can't tell my family yet.",time:"3 days ago",likes:89,liked:false,replies:[{text:"30 days is HUGE. We are so proud of you. Keep going!",time:"3 days ago"},{text:"That's incredible courage. One day at a time. 🌱",time:"3 days ago"}]},
+  {id:6,topic:'work',text:"I'm a nurse and the stress of the job is breaking me. I see too much suffering every day and I don't know how to leave it at work. Does anyone else feel this way?",time:"4 days ago",likes:52,liked:false,replies:[{text:"This is called compassion fatigue. Please speak to a counsellor — you deserve care too.",time:"4 days ago"}]},
+  {id:7,topic:'relationships',text:"My marriage is causing me so much stress that I can't sleep or eat. I'm afraid to talk about it because of what people will say. Does MindBridge have couples counselling?",time:"5 days ago",likes:28,liked:false,replies:[{text:"Yes — check the provider directory, some counsellors specialise in relationships.",time:"5 days ago"}]}
+];
+let nextPostId=8;
+
+// Journal data
+let journalEntries=JSON.parse(localStorage.getItem('mb_journal')||'[]');
+let moodHistory=JSON.parse(localStorage.getItem('mb_mood')||'[]');
+let safetyPlan=JSON.parse(localStorage.getItem('mb_safety')||'{}');
+let currentFilter='all';
+
+// ===================== THEME =====================
+function toggleTheme(){
+  isDark=!isDark;
+  document.documentElement.setAttribute('data-theme',isDark?'dark':'light');
+  document.getElementById('themeBtn').textContent=isDark?'☀️':'🌙';
+  localStorage.setItem('mb_theme',isDark?'dark':'light');
+}
+(function(){
+  const saved=localStorage.getItem('mb_theme');
+  if(saved==='dark'){isDark=true;document.documentElement.setAttribute('data-theme','dark');document.getElementById('themeBtn').textContent='☀️';}
+})();
+
+// ===================== LANGUAGE =====================
+function applyTranslations(lang){
+  const t=T[lang]||T.en;
+  document.querySelectorAll('[data-key]').forEach(el=>{
+    const k=el.getAttribute('data-key');
+    if(t[k]!==undefined)el.innerHTML=t[k];
+  });
+  document.querySelectorAll('[data-key-placeholder]').forEach(el=>{
+    const k=el.getAttribute('data-key-placeholder');
+    if(t[k]!==undefined)el.placeholder=t[k];
+  });
+  const names={en:'English',lg:'Luganda',sw:'Kiswahili',rn:'Runyankole',ac:'Acholi',la:'Langi',al:'Alur',ma:'Madi',lu:'Lugbara',kak:'Kakwa',te:'Ateso',ku:'Kupsabiny',gisu:'Lugisu',sa:'Samia',ny:'Nyole',rk:'Rukiga',rt:'Rutooro',rny:'Runyoro',rk2:'Rukungú',lsog:'Lusoga',lken:'Lukenyi',lgy:'Lugwere'};
+  document.getElementById('langLabel').textContent=names[lang]||lang;
+  document.querySelectorAll('.lang-option').forEach(o=>{
+    o.classList.remove('selected');
+    if(o.getAttribute('onclick')===`setLang('${lang}')`)o.classList.add('selected');
+  });
+  if(breathInterval){stopBreathing();}
+}
+function setLang(lang){currentLang=lang;applyTranslations(lang);document.getElementById('langMenu').classList.remove('open');showToast('Language changed · '+(T[lang]||T.en).nav_home);}
+function toggleLangMenu(){document.getElementById('langMenu').classList.toggle('open');}
+document.addEventListener('click',e=>{if(!e.target.closest('.lang-selector'))document.getElementById('langMenu').classList.remove('open');});
+
+// ===================== NAVIGATION =====================
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const el=document.getElementById('nav-'+id);
+  if(el)el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='community')renderPosts();
+  if(id==='tools')renderJournal();
+}
+
+// ===================== SCROLL TOP =====================
+window.addEventListener('scroll',()=>{
+  const btn=document.getElementById('scrollTop');
+  btn.classList.toggle('visible',window.scrollY>300);
+});
+
+// ===================== TOAST =====================
+function showToast(msg,duration=2500){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),duration);
+}
+
+// ===================== MODALS =====================
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-overlay').forEach(overlay=>{
+  overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.classList.remove('open');});
+});
+
+// ===================== MOOD =====================
+function selectMood(btn,idx){
+  document.querySelectorAll('.mood-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  const t=T[currentLang]||T.en;
+  document.getElementById('moodMsg').textContent=(t.mood_msgs||T.en.mood_msgs)[idx];
+  const emojis=['😞','😕','😐','🙂','😊'];
+  const entry={emoji:emojis[idx],date:new Date().toLocaleDateString('en-UG',{weekday:'short'})};
+  moodHistory.unshift(entry);
+  if(moodHistory.length>7)moodHistory=moodHistory.slice(0,7);
+  localStorage.setItem('mb_mood',JSON.stringify(moodHistory));
+  renderMoodHistory();
+  showToast('Mood recorded ✓');
+}
+function renderMoodHistory(){
+  const dots=document.getElementById('moodDots');
+  const lbl=document.getElementById('moodHistoryLabel');
+  if(!dots)return;
+  if(moodHistory.length===0){lbl.style.display='none';dots.innerHTML='';return;}
+  lbl.style.display='block';
+  dots.innerHTML=moodHistory.map(m=>`<div class="mood-dot" title="${m.date}">${m.emoji}</div>`).join('');
+}
+
+// ===================== BREATHING =====================
+function stopBreathing(){
+  if(breathInterval){clearInterval(breathInterval);breathInterval=null;}
+  const t=T[currentLang]||T.en;
+  const btn=document.getElementById('breathBtn');
+  if(btn)btn.setAttribute('data-key','breath_start');
+  applyTranslations(currentLang);
+  document.getElementById('breathPhase').textContent='';
+  document.getElementById('breathCount').textContent='';
+  document.getElementById('breathBar').style.display='none';
+  document.getElementById('breathFill').style.width='0%';
+  breathPhaseIdx=0;breathCount=0;
+}
+function toggleBreath(){
+  if(breathInterval){stopBreathing();return;}
+  const t=T[currentLang]||T.en;
+  const phases=t.breath_phases||T.en.breath_phases;
+  const durations=[4,7,8];
+  breathPhaseIdx=0;breathCount=durations[0];
+  document.getElementById('breathBtn').textContent=t.breath_stop||'Stop';
+  document.getElementById('breathBar').style.display='block';
+  document.getElementById('breathPhase').textContent=phases[0];
+  document.getElementById('breathCount').textContent=breathCount;
+  document.getElementById('breathFill').style.width='100%';
+  breathInterval=setInterval(()=>{
+    breathCount--;
+    if(breathCount<=0){
+      breathPhaseIdx=(breathPhaseIdx+1)%3;
+      breathCount=durations[breathPhaseIdx];
+      const ph=(T[currentLang]||T.en).breath_phases||T.en.breath_phases;
+      document.getElementById('breathPhase').textContent=ph[breathPhaseIdx];
+      document.getElementById('breathFill').style.width='100%';
+    }
+    document.getElementById('breathCount').textContent=breathCount;
+    document.getElementById('breathFill').style.width=(breathCount/durations[breathPhaseIdx]*100)+'%';
+  },1000);
+}
+
+// ===================== JOURNAL =====================
+function saveJournal(){
+  const area=document.getElementById('journalArea');
+  const text=area.value.trim();
+  if(!text){showToast('Please write something first.');return;}
+  const entry={text,date:new Date().toLocaleString('en-UG',{dateStyle:'medium',timeStyle:'short'})};
+  journalEntries.unshift(entry);
+  if(journalEntries.length>20)journalEntries=journalEntries.slice(0,20);
+  localStorage.setItem('mb_journal',JSON.stringify(journalEntries));
+  area.value='';
+  renderJournal();
+  showToast('Journal entry saved ✓');
+}
+function renderJournal(){
+  const container=document.getElementById('journalEntries');
+  if(!container)return;
+  container.innerHTML=journalEntries.slice(0,5).map(e=>`
+    <div class="journal-entry">
+      <div class="je-date">${e.date}</div>
+      ${e.text.length>120?e.text.slice(0,120)+'...':e.text}
+    </div>`).join('');
+}
+
+// ===================== PROVIDERS =====================
+function filterProviders(){
+  const district=(document.getElementById('districtFilter').value||'').toLowerCase();
+  const spec=(document.getElementById('specFilter').value||'').toLowerCase();
+  const mode=(document.getElementById('modeFilter').value||'').toLowerCase();
+  const search=(document.getElementById('provSearch').value||'').toLowerCase();
+  let visible=0;
+  document.querySelectorAll('.provider-card').forEach(card=>{
+    const cd=(card.dataset.district||'').toLowerCase();
+    const cs=(card.dataset.spec||'').toLowerCase();
+    const cm=(card.dataset.mode||'').toLowerCase();
+    const cn=(card.dataset.name||'').toLowerCase();
+    const cl=(card.dataset.langs||'').toLowerCase();
+    const show=(
+      (!district||cd===district)&&
+      (!spec||cs.includes(spec))&&
+      (!mode||cm.includes(mode))&&
+      (!search||cn.includes(search)||cl.includes(search))
+    );
+    card.classList.toggle('hidden',!show);
+    if(show)visible++;
+  });
+  document.getElementById('noProviders').style.display=visible===0?'block':'none';
+}
+
+// ===================== BOOKING =====================
+function openBooking(name,role,location){
+  document.getElementById('bookingProviderInfo').textContent=`${name} · ${role} · ${location}`;
+  document.getElementById('bookingForm').style.display='block';
+  document.getElementById('bookingSuccess').style.display='none';
+  document.getElementById('bookName').value='';
+  document.getElementById('bookPhone').value='';
+  document.getElementById('bookReason').value='';
+  selectedSlot=null;
+  document.querySelectorAll('.time-slot').forEach(s=>s.classList.remove('selected'));
+  openModal('bookingModal');
+}
+function selectSlot(el){
+  document.querySelectorAll('.time-slot').forEach(s=>s.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedSlot=el.textContent;
+}
+function confirmBooking(){
+  const name=document.getElementById('bookName').value.trim();
+  const phone=document.getElementById('bookPhone').value.trim();
+  if(!name){showToast('Please enter your name.');return;}
+  if(!phone){showToast('Please enter your phone number.');return;}
+  if(!selectedSlot){showToast('Please select a time slot.');return;}
+  document.getElementById('bookingForm').style.display='none';
+  document.getElementById('bookingSuccess').style.display='block';
+  showToast('Booking confirmed! You will receive an SMS shortly.');
+}
+
+// ===================== COMMUNITY =====================
+function renderPosts(filter){
+  if(filter!==undefined)currentFilter=filter;
+  const container=document.getElementById('postsContainer');
+  if(!container)return;
+  const filtered=currentFilter==='all'?posts:posts.filter(p=>p.topic===currentFilter);
+  container.innerHTML=filtered.map(post=>`
+    <div class="forum-post" id="post-${post.id}">
+      <div class="fp-head">
+        <div class="fp-avatar" style="background:var(--green-50);color:var(--green-800)">${post.topic[0].toUpperCase()}</div>
+        <div class="fp-name">Anonymous</div>
+        <span class="fp-topic-tag" style="background:var(--green-50);color:var(--green-800)">${post.topic}</span>
+        <div class="fp-time">${post.time}</div>
+      </div>
+      <div class="fp-text">${escHtml(post.text)}</div>
+      <div class="fp-actions">
+        <span class="fp-action ${post.liked?'liked':''}" onclick="toggleLike(${post.id})">
+          ${post.liked?'❤️':'🤍'} ${post.likes}
+        </span>
+        <span class="fp-action" onclick="toggleReplies(${post.id})">
+          💬 ${post.replies.length} ${post.replies.length===1?'reply':'replies'}
+        </span>
+        <span class="fp-action" onclick="toggleReplies(${post.id})">Reply</span>
+      </div>
+      <div class="replies-section" id="replies-${post.id}">
+        ${post.replies.map(r=>`<div class="reply-post"><strong>Anonymous</strong> · <span style="font-size:11px;color:var(--text3)">${r.time}</span><br>${escHtml(r.text)}</div>`).join('')}
+        <div class="reply-input-row">
+          <input class="reply-input" id="replyInput-${post.id}" placeholder="Write a reply (anonymous)..." onkeydown="if(event.key==='Enter')submitReply(${post.id})">
+          <button class="reply-send" onclick="submitReply(${post.id})">Send</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function filterPosts(topic){
+  currentFilter=topic;
+  document.querySelectorAll('.topic-btn').forEach(b=>{
+    b.classList.toggle('active',b.dataset.topic===topic);
+  });
+  renderPosts();
+}
+function toggleLike(id){
+  const post=posts.find(p=>p.id===id);
+  if(!post)return;
+  post.liked=!post.liked;
+  post.likes+=post.liked?1:-1;
+  renderPosts();
+  if(post.liked)showToast('❤️ You supported this post');
+}
+function toggleReplies(id){
+  const section=document.getElementById('replies-'+id);
+  if(section)section.classList.toggle('open');
+}
+function submitReply(id){
+  const input=document.getElementById('replyInput-'+id);
+  const text=(input?input.value:'' ).trim();
+  if(!text){showToast('Please write something first.');return;}
+  const post=posts.find(p=>p.id===id);
+  if(!post)return;
+  post.replies.push({text,time:'Just now'});
+  renderPosts();
+  document.getElementById('replies-'+id).classList.add('open');
+  showToast('Reply posted ✓');
+}
+function submitPost(){
+  const text=document.getElementById('postText').value.trim();
+  const topic=document.getElementById('postTopic').value;
+  if(!text||text.length<10){showToast('Please write at least 10 characters.');return;}
+  posts.unshift({id:nextPostId++,topic,text,time:'Just now',likes:0,liked:false,replies:[]});
+  document.getElementById('postText').value='';
+  filterPosts('all');
+  showToast('Your post has been published anonymously ✓');
+  // increment support count
+  const el=document.getElementById('supportCount');
+  if(el){const n=parseInt(el.textContent.replace(/\D/g,''))||2400;el.textContent=(n+1).toLocaleString()+'+'; }
+}
+
+// ===================== CRISIS CHAT =====================
+const counsellorReplies=[
+  "I hear you, and I'm glad you reached out. Can you tell me a little more about what's been happening?",
+  "That sounds really difficult. You're not alone — many people in Uganda go through similar experiences. How long have you been feeling this way?",
+  "Thank you for trusting me with this. Your feelings are completely valid. What has been helping you cope so far, even a little?",
+  "I want you to know that reaching out today took real courage. Let's think together about what might help you feel a bit safer right now.",
+  "You are not a burden. The people who care about you want to support you. Would it help to talk about who in your life you feel closest to?",
+  "I'm here with you. You don't have to face this alone. Can I ask — are you in a safe place right now?",
+  "That makes a lot of sense given everything you've described. Let's take this one step at a time. What feels most pressing for you right now?"
+];
+let chatReplyIdx=0;
+function sendChat(){
+  const input=document.getElementById('chatInput');
+  const msgs=document.getElementById('chatMessages');
+  const text=(input?input.value:'').trim();
+  if(!text||!msgs)return;
+  input.value='';
+  msgs.innerHTML+=`<div class="chat-bubble me">${escHtml(text)}</div>`;
+  msgs.innerHTML+=`<div class="chat-bubble typing">Sarah is typing...</div>`;
+  msgs.scrollTop=msgs.scrollHeight;
+  setTimeout(()=>{
+    const typingBubbles=msgs.querySelectorAll('.typing');
+    typingBubbles.forEach(b=>b.remove());
+    const reply=counsellorReplies[chatReplyIdx%counsellorReplies.length];
+    chatReplyIdx++;
+    msgs.innerHTML+=`<div class="chat-bubble them">${reply}</div>`;
+    msgs.scrollTop=msgs.scrollHeight;
+  },1500+Math.random()*1000);
+}
+
+// ===================== ASSESSMENT =====================
+const questions=[
+  {q:"Over the past 2 weeks, how often have you felt little interest or pleasure in doing things?",opts:["Not at all","Several days","More than half the days","Nearly every day"]},
+  {q:"Over the past 2 weeks, how often have you felt down, depressed, or hopeless?",opts:["Not at all","Several days","More than half the days","Nearly every day"]},
+  {q:"How often have you had trouble falling or staying asleep, or sleeping too much?",opts:["Not at all","Several days","More than half the days","Nearly every day"]},
+  {q:"How often have you felt tired or had little energy?",opts:["Not at all","Several days","More than half the days","Nearly every day"]},
+  {q:"How often have you felt nervous, anxious, or on edge?",opts:["Not at all","Several days","More than half the days","Nearly every day"]},
+  {q:"How often have you had trouble concentrating on things?",opts:["Not at all","Several days","More than half the days","Nearly every day"]},
+  {q:"How often have you felt bad about yourself — or that you are a failure?",opts:["Not at all","Several days","More than half the days","Nearly every day"]},
+  {q:"Have you had thoughts of being better off dead or hurting yourself?",opts:["Not at all","Occasionally","Several times","Frequently"]}
+];
+let quizAnswers=[];
+let currentQuestion=0;
+function resetAssessment(){currentQuestion=0;quizAnswers=[];renderQuestion();}
+function renderQuestion(){
+  if(currentQuestion>=questions.length){showResult();return;}
+  const q=questions[currentQuestion];
+  const progress=((currentQuestion)/questions.length*100).toFixed(0);
+  const selected=quizAnswers[currentQuestion];
+  document.getElementById('quizBody').innerHTML=`
+    <div class="quiz-q">Question ${currentQuestion+1} of ${questions.length}<br><br>${q.q}</div>
+    <div class="quiz-options">
+      ${q.opts.map((o,i)=>`<div class="quiz-opt${selected===i?' selected':''}" onclick="selectAnswer(${i})">${o}</div>`).join('')}
+    </div>
+    <div class="quiz-nav">
+      <button class="btn-outline" style="font-size:13px;padding:8px 18px" onclick="${currentQuestion>0?'prevQuestion()':'closeModal(\'assessModal\')'}">${currentQuestion>0?'← Back':'Cancel'}</button>
+      <button class="btn-primary" style="font-size:13px;padding:8px 18px" onclick="nextQuestion()" ${selected===undefined?'disabled style="opacity:0.5;cursor:not-allowed"':''}>
+        ${currentQuestion<questions.length-1?'Next →':'See results'}
+      </button>
+    </div>`;
+  document.getElementById('quizProgress').style.width=progress+'%';
+}
+function selectAnswer(idx){
+  quizAnswers[currentQuestion]=idx;
+  renderQuestion();
+}
+function nextQuestion(){
+  if(quizAnswers[currentQuestion]===undefined){showToast('Please select an answer.');return;}
+  currentQuestion++;renderQuestion();
+}
+function prevQuestion(){currentQuestion--;renderQuestion();}
+function showResult(){
+  const score=quizAnswers.reduce((a,b)=>a+b,0);
+  let level,msg,action;
+  if(score<=4){level='Low distress';msg="Your responses suggest your mental health is currently in a good place. Keep practising self-care and don't hesitate to reach out if things change.";}
+  else if(score<=9){level='Mild symptoms';msg="You may be experiencing some stress or mild symptoms. This is very common. Consider using our wellness tools and speaking to someone you trust.";}
+  else if(score<=14){level='Moderate symptoms';msg="Your responses suggest moderate symptoms that may benefit from professional support. We recommend speaking to one of our verified counsellors.";}
+  else{level='Significant distress';msg="Your responses indicate significant distress. Please reach out to a professional soon. Our helpline (0800 111 000) is free and available 24/7.";}
+  if(score<=4)action=`<button class="btn-outline" onclick="showPage('tools');closeModal('assessModal')">Try wellness tools</button>`;
+  else if(score<=9)action=`<button class="btn-outline" onclick="showPage('tools');closeModal('assessModal')">Try wellness tools</button><button class="btn-primary" onclick="showPage('providers');closeModal('assessModal')">Find a counsellor</button>`;
+  else action=`<button class="btn-primary" onclick="showPage('providers');closeModal('assessModal')">Find a counsellor</button><button class="btn-outline" onclick="openModal('crisisModal');closeModal('assessModal')">Call helpline</button>`;
+  document.getElementById('quizBody').innerHTML=`
+    <div class="quiz-result">
+      <div class="score-ring"><div class="score-num">${score}</div><div class="score-lbl">/ ${questions.length*3}</div></div>
+      <h3>${level}</h3>
+      <p>${msg}</p>
+      ${score>=12?'<p style="color:var(--coral-600);font-size:13px;font-weight:500">⚠️ If you are in immediate distress, please call 0800 111 000 now.</p>':''}
+      <div class="result-actions">${action}<button class="btn-outline" onclick="resetAssessment()">Retake</button></div>
+    </div>`;
+  document.getElementById('quizProgress').style.width='100%';
+}
+
+// ===================== ARTICLES =====================
+const articles={
+  depression:{title:"Understanding depression in Uganda",tag:"Depression",content:`<p>Depression is one of the most common mental health conditions in Uganda, affecting an estimated 1 in 6 people at some point in their lives. Yet it remains widely misunderstood — often dismissed as laziness, spiritual attack, or weakness of character.</p>
+<h3 style="margin:1rem 0 0.5rem;font-size:17px">Common symptoms</h3>
+<p>Depression is more than feeling sad. Signs include persistent low mood, loss of interest in activities you once enjoyed, changes in appetite or sleep, fatigue, difficulty concentrating, and — in severe cases — thoughts of self-harm or suicide.</p>
+<h3 style="margin:1rem 0 0.5rem;font-size:17px">Cultural context in Uganda</h3>
+<p>In many Ugandan communities, emotional struggles are discussed indirectly. Someone may complain of "a heavy chest," "too many thoughts," or physical symptoms like headaches and stomach pain. These can all be signs of depression.</p>
+<h3 style="margin:1rem 0 0.5rem;font-size:17px">When to seek help</h3>
+<p>If symptoms persist for more than two weeks, or if they interfere with work, relationships, or daily life, it is time to speak to a professional. Depression is treatable — with the right support, most people recover.</p>
+<p style="margin-top:1rem;padding:1rem;background:var(--green-50);border-radius:10px;font-size:13px;color:var(--green-800)"><strong>Free support:</strong> Call MindBridge on 0800 111 000 (toll-free, 24/7)</p>`},
+  anxiety:{title:"Managing anxiety and worry",tag:"Anxiety",content:`<p>Anxiety is a natural response to stress — but when it becomes persistent, overwhelming, or disproportionate to the situation, it may be an anxiety disorder. Anxiety is very common among Ugandan youth, students, and urban professionals.</p>
+<h3 style="margin:1rem 0 0.5rem;font-size:17px">Signs of anxiety</h3>
+<p>Racing heart, sweating, difficulty breathing, constant worry, avoidance of situations, sleep problems, and irritability. Some people experience panic attacks — sudden, intense episodes of fear.</p>
+<h3 style="margin:1rem 0 0.5rem;font-size:17px">Practical strategies</h3>
+<p>The 4-7-8 breathing technique (available on this app), regular physical activity, limiting caffeine, and talking to a trusted person can all help. Cognitive-behavioural therapy (CBT) is highly effective for anxiety.</p>
+<h3 style="margin:1rem 0 0.5rem;font-size:17px">Seeking professional help</h3>
+<p>If anxiety is affecting your studies, work, or relationships, a counsellor can help you develop personalised coping strategies. Use our provider directory to find someone near you.</p>`},
+  trauma:{title:"Healing from trauma and grief",tag:"Trauma",content:`<p>Uganda has a complex history that has exposed many people to trauma — including conflict in the north, domestic violence, poverty, and sudden loss. Trauma is not weakness; it is the natural response of a human being to an overwhelming experience.</p>
+<h3 style="margin:1rem 0 0.5rem;font-size:17px">Recognising trauma</h3>
+<p>Flashbacks, nightmares, emotional numbness, hypervigilance, avoiding reminders of the event, and difficulty trusting people are common trauma responses. These symptoms can appear months or years after an event.</p>
+<h3 style="margin:1rem 0 0.5rem;font-size:17px">Grief in Ugandan culture</h3>
+<p>Grief is expected to follow cultural rituals (burial ceremonies, mourning periods), after which people are often expected to "move on." But grief has no fixed timeline. It is okay to still be grieving years later.</p>
+<h3 style="margin:1rem 0 0.5rem;font-size:17px">Steps toward healing</h3>
+<p>Allow yourself to feel. Talk to someone safe. Consider trauma-informed counselling. Reconnect with community, faith, and routine — at your own pace. Recovery is not linear, but it is possible.</p>`},
+  family:{title:"Supporting a loved one with mental illness",tag:"Family",content:`<p>When someone you love is struggling with their mental health, it affects the whole family. Knowing how to help — without losing yourself — is one of the most important things you can learn.</p>
+<h3 style="margin:1rem 0 0.5rem;font-size:17px">How to start the conversation</h3>
+<p>Choose a quiet, private moment. Speak from care, not judgement: "I've noticed you seem to be carrying a heavy burden lately. I love you and I'm here for you." Listen more than you talk. Do not minimise their experience.</p>
+<h3 style="margin:1rem 0 0.5rem;font-size:17px">What not to say</h3>
+<p>Avoid "Just pray harder," "Others have it worse," "You are being weak," or "What will people say." These phrases — however well-intentioned — cause harm and push people away from help.</p>
+<h3 style="margin:1rem 0 0.5rem;font-size:17px">Take care of yourself too</h3>
+<p>Supporting someone with mental illness is emotionally demanding. Set healthy boundaries, reach out to MindBridge for family support, and make sure you are getting your own rest and support.</p>`},
+  youth:{title:"Mental health for students and young adults",tag:"Youth",content:`<p>Young people in Uganda face unique pressures — exam stress, unemployment, peer pressure, family expectations, relationship difficulties, and navigating identity in a rapidly changing society.</p>
+<h3 style="margin:1rem 0 0.5rem;font-size:17px">Common challenges</h3>
+<p>Academic anxiety, imposter syndrome, depression linked to unemployment, loneliness, social media comparison, and substance use as coping are all very common among Ugandan youth aged 15-30.</p>
+<h3 style="margin:1rem 0 0.5rem;font-size:17px">You are not alone</h3>
+<p>Mental health struggles are not a sign of failure. Many successful Ugandans — doctors, teachers, entrepreneurs — have faced and overcome mental health challenges. Seeking help is a sign of wisdom, not weakness.</p>
+<h3 style="margin:1rem 0 0.5rem;font-size:17px">Where to start</h3>
+<p>Use MindBridge's self-assessment tool, join a peer support community, try the wellness tools in this app, or book a consultation with a youth-friendly counsellor — many sessions start from UGX 25,000.</p>`},
+  stigma:{title:"Breaking the silence: mental health stigma",tag:"Stigma",content:`<p>Mental health stigma remains one of the biggest barriers to treatment in Uganda. Many people suffer in silence for years because of fear — fear of being labelled, rejected, or seen as cursed.</p>
+<h3 style="margin:1rem 0 0.5rem;font-size:17px">Where stigma comes from</h3>
+<p>Stigma is shaped by cultural beliefs, religious misunderstandings, lack of education, and media portrayals of mental illness. In many communities, mental illness is attributed to witchcraft, moral failure, or lack of faith.</p>
+<h3 style="margin:1rem 0 0.5rem;font-size:17px">The real cost of silence</h3>
+<p>Untreated mental illness leads to broken families, lost livelihoods, substance abuse, and suicide. The cost of stigma is far greater than the cost of treatment.</p>
+<h3 style="margin:1rem 0 0.5rem;font-size:17px">How to fight stigma</h3>
+<p>Speak openly about your own experiences. Challenge harmful language. Educate those around you. Support others who seek help. Change starts with one conversation. You can be that change.</p>
+<p style="margin-top:1rem;padding:1rem;background:var(--teal-50);border-radius:10px;font-size:13px;color:var(--teal-800)"><em>"The bravest thing I ever did was continue my life when I wanted to die." — Your story matters.</em></p>`}
+};
+function openArticle(key){
+  const a=articles[key];
+  if(!a)return;
+  document.getElementById('articleContent').innerHTML=`
+    <div style="display:inline-block;background:var(--green-50);color:var(--green-800);font-size:11px;padding:3px 10px;border-radius:99px;margin-bottom:0.75rem;font-weight:500">${a.tag}</div>
+    <h2 style="font-family:var(--font-display);font-size:26px;margin-bottom:0.75rem;line-height:1.2">${a.title}</h2>
+    <div style="font-size:14px;color:var(--text2);line-height:1.8">${a.content}</div>
+    <div style="margin-top:1.5rem;display:flex;gap:0.65rem;flex-wrap:wrap">
+      <button class="btn-primary" onclick="showPage('providers');closeModal('articleModal')">Find a counsellor</button>
+      <button class="btn-outline" onclick="openModal('assessModal');closeModal('articleModal')">Take self-assessment</button>
+    </div>`;
+  openModal('articleModal');
+}
+
+// ===================== SAFETY PLAN =====================
+function saveSafetyPlan(){
+  const sp={sp1:document.getElementById('sp1').value,sp2:document.getElementById('sp2').value,sp3:document.getElementById('sp3').value,sp4:document.getElementById('sp4').value,sp5:document.getElementById('sp5').value,sp6:document.getElementById('sp6').value};
+  localStorage.setItem('mb_safety',JSON.stringify(sp));
+  showToast('Safety plan saved ✓');
+  closeModal('safetyModal');
+}
+function printSafetyPlan(){
+  const sp={sp1:document.getElementById('sp1').value,sp2:document.getElementById('sp2').value,sp3:document.getElementById('sp3').value,sp4:document.getElementById('sp4').value,sp5:document.getElementById('sp5').value,sp6:document.getElementById('sp6').value};
+  const w=window.open('','_blank');
+  w.document.write(`<html><head><title>My Safety Plan — MindBridge Uganda</title><style>body{font-family:sans-serif;padding:2rem;max-width:600px;margin:0 auto;color:#1a1a1a}h1{color:#3B6D11;margin-bottom:0.5rem}h3{margin:1.2rem 0 0.4rem;color:#27500A}p{background:#f5f9f0;padding:0.75rem;border-radius:8px;font-size:14px;line-height:1.6;border-left:3px solid #3B6D11}footer{margin-top:2rem;font-size:12px;color:#888}@media print{button{display:none}}</style></head><body>
+  <h1>My Safety Plan</h1><p style="background:#e8f5e9;border-color:#2e7d32">MindBridge Uganda · 0800 111 000 (toll-free, 24/7)</p>
+  <h3>1. Warning signs I notice in myself</h3><p>${sp.sp1||'(not filled in)'}</p>
+  <h3>2. Things I can do on my own to cope</h3><p>${sp.sp2||'(not filled in)'}</p>
+  <h3>3. People I can talk to</h3><p>${sp.sp3||'(not filled in)'}</p>
+  <h3>4. Professionals I can call</h3><p>${sp.sp4||'MindBridge: 0800 111 000\nBefrienders Uganda: 0414 270 170\nPolice: 999'}</p>
+  <h3>5. Ways to make my environment safer</h3><p>${sp.sp5||'(not filled in)'}</p>
+  <h3>6. My reason to stay safe</h3><p>${sp.sp6||'(not filled in)'}</p>
+  <footer>Created with MindBridge Uganda · Keep this plan somewhere you can find it easily.</footer>
+  <br><button onclick="window.print()">🖨 Print this plan</button>
+  </body></html>`);
+  w.document.close();
+}
+// Load saved safety plan
+(function(){
+  const sp=JSON.parse(localStorage.getItem('mb_safety')||'{}');
+  if(sp.sp1)setTimeout(()=>{['sp1','sp2','sp3','sp4','sp5','sp6'].forEach(k=>{const el=document.getElementById(k);if(el&&sp[k])el.value=sp[k];});},100);
+})();
+
+// ===================== SMS =====================
+function sendSMS(){openModal('smsModal');}
+function confirmSMS(){
+  const text=document.getElementById('smsText').value.trim();
+  if(!text){showToast('Please type your message.');return;}
+  document.getElementById('smsText').value='';
+  closeModal('smsModal');
+  showToast('Message sent. A counsellor will reply to you shortly ✓',3500);
+}
+
+// ===================== PHONE =====================
+function callNumber(num){window.location.href='tel:'+num;}
+
+// ===================== INIT =====================
+renderPosts();
+renderJournal();
+renderMoodHistory();
+resetAssessment();
+document.getElementById('quizBody').innerHTML='';
+// Apply saved lang
+(function(){const l=localStorage.getItem('mb_lang');if(l&&T[l]){currentLang=l;applyTranslations(l);}})();
+</script>
+</body>
+</html>
